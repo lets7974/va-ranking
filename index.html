@@ -1823,9 +1823,15 @@
     return "연금 1:1 상담 신청";
   }
 
+  function isDirectContactConsult(ctx) {
+    if (!ctx) return false;
+    return ctx.startsWith("내 펀드 비교:") || ctx.startsWith("분산 포트폴리오:") || ctx.startsWith("펀드명 미상") || ctx.startsWith("비교 펀드:");
+  }
+
   function openConsult(contextText) {
-    cfState.step = 1;
     cfState.context = contextText || "전체 순위 페이지";
+    cfState.direct = isDirectContactConsult(cfState.context);
+    cfState.step = cfState.direct ? 2 : 1;
     cfState.sending = false;
     if (cfState.context.startsWith("내 펀드 비교:") || cfState.context.startsWith("분산 포트폴리오:") || cfState.context.startsWith("펀드명 미상")) {
       cfState.hasExisting = "보유 중(점검)";
@@ -1877,14 +1883,17 @@
 
     if (cfState.step === 2) {
       const contacts = ["카톡 우선", "문자", "전화"];
+      const step2Title = cfState.direct ? modalTitle : "연락처 입력";
+      const stepIndHtml = cfState.direct ? "" : `<div class="cf-step-ind"><span class="cf-step-dot active"></span><span class="cf-step-dot active"></span></div>`;
+      const backBtnHtml = cfState.direct ? "" : `<button type="button" class="cta-btn back" id="cfBackBtn">← 이전</button>`;
       el("modalBody").innerHTML = `
         <div class="modal-head">
           <div>
-            <h2 class="modal-title">연락처 입력</h2>
+            <h2 class="modal-title">${escapeHtml(step2Title)}</h2>
           </div>
           <button class="modal-close" id="modalCloseBtn" aria-label="닫기">×</button>
         </div>
-        <div class="cf-step-ind"><span class="cf-step-dot active"></span><span class="cf-step-dot active"></span></div>
+        ${stepIndHtml}
         ${ctxPill}
         <div class="cf-group">
           <label class="cf-label" for="cfName">성함</label>
@@ -1908,7 +1917,7 @@
         </label>
         <div class="cf-err" id="cfErr"></div>
         <div class="cf-btn-row">
-          <button type="button" class="cta-btn back" id="cfBackBtn">← 이전</button>
+          ${backBtnHtml}
           <button type="button" class="cta-btn" id="cfSubmitBtn">${cfState.sending ? "접수 중..." : "상담 신청 →"}</button>
         </div>
       `;
@@ -1918,7 +1927,7 @@
       el("cfMemo").oninput = e => { cfState.memo = e.target.value; };
       el("cfAgree").onchange = e => { cfState.agree = e.target.checked; };
       el("cfContacts").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { cfState.contact = b.dataset.v; renderConsult(); } };
-      el("cfBackBtn").onclick = () => { cfState.step = 1; renderConsult(); };
+      if (el("cfBackBtn")) el("cfBackBtn").onclick = () => { cfState.step = 1; renderConsult(); };
       el("cfSubmitBtn").onclick = submitConsult;
       return;
     }
