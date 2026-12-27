@@ -1815,16 +1815,29 @@
     return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
   }
 
+  function getConsultTitle(ctx) {
+    if (!ctx) return "연금 1:1 상담 신청";
+    if (ctx.startsWith("내 펀드 비교:") || ctx.startsWith("분산 포트폴리오:")) return "상위 10% 펀드 비교 상담";
+    if (ctx.startsWith("펀드명 미상")) return "내 펀드 찾기·점검 상담";
+    if (ctx.startsWith("비교 펀드:")) return "선택 펀드 비교 상담";
+    return "연금 1:1 상담 신청";
+  }
+
   function openConsult(contextText) {
     cfState.step = 1;
     cfState.context = contextText || "전체 순위 페이지";
     cfState.sending = false;
+    if (cfState.context.startsWith("내 펀드 비교:") || cfState.context.startsWith("분산 포트폴리오:") || cfState.context.startsWith("펀드명 미상")) {
+      cfState.hasExisting = "보유 중(점검)";
+      cfState.want = "기존 가입 연금 상담";
+    }
     renderConsult();
     el("modalBg").classList.add("open");
   }
 
   function renderConsult() {
     const ctxPill = `<div class="cf-context-pill">선택 항목: ${escapeHtml(cfState.context)}</div>`;
+    const modalTitle = getConsultTitle(cfState.context);
     if (cfState.step === 1) {
       const plans = ["30만 원", "50만 원", "100만 원+"];
       const exists = ["없음(신규)", "보유 중(점검)", "잘 모름"];
@@ -1832,7 +1845,7 @@
       el("modalBody").innerHTML = `
         <div class="modal-head">
           <div>
-            <h2 class="modal-title">연금 1:1 상담 신청</h2>
+            <h2 class="modal-title">${escapeHtml(modalTitle)}</h2>
           </div>
           <button class="modal-close" id="modalCloseBtn" aria-label="닫기">×</button>
         </div>
