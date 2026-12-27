@@ -792,6 +792,119 @@
     line-height: 1.6;
   }
   .biz-footer a { color: var(--brand); text-decoration: underline; }
+
+  /* Custom 2-step consult form */
+  .cf-step-ind {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .cf-step-dot {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--fill-strong);
+  }
+  .cf-step-dot.active { background: var(--brand); }
+  .cf-context-pill {
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--brand-bg);
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .cf-group { margin-bottom: 14px; }
+  .cf-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sub);
+    margin-bottom: 7px;
+  }
+  .cf-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cf-opt {
+    min-height: 40px;
+    padding: 0 13px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--sub);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+  }
+  .cf-opt.on {
+    border-color: var(--brand);
+    background: var(--brand-bg);
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .cf-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+  }
+  .cf-input:focus { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-bg); }
+  .cf-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--sub);
+    line-height: 1.45;
+    margin: 10px 0 14px;
+    cursor: pointer;
+  }
+  .cf-agree input {
+    appearance: checkbox;
+    -webkit-appearance: checkbox;
+    width: 18px; height: 18px;
+    margin: 1px 0 0;
+    flex: 0 0 auto;
+    accent-color: var(--brand);
+  }
+  .cf-err {
+    font-size: 12px;
+    color: var(--up);
+    font-weight: 600;
+    margin-bottom: 10px;
+    min-height: 16px;
+  }
+  .cf-btn-row { display: flex; gap: 8px; }
+  .cf-btn-row .cta-btn { flex: 1; min-height: 48px; font-size: 14px; border-radius: 12px; border: none; }
+  .cf-btn-row .cta-btn.back { flex: 0 0 88px; background: var(--fill); color: var(--sub); }
+  .cf-done {
+    text-align: center;
+    padding: 18px 8px 10px;
+  }
+  .cf-done-icon {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--brand-bg);
+    color: var(--brand);
+    font-size: 26px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .cf-done h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+  .cf-done p { margin: 0 0 16px; font-size: 13px; color: var(--quiet); line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -802,7 +915,7 @@
     <h1 class="hero-title">전 보험사 연금 펀드 수익률 순위</h1>
     <p class="hero-sub">20개 생명보험사 · 1,814개 펀드 (2026.12.24 공시 기준)</p>
     <div class="hero-cta-row">
-      <a class="cta-btn" href="https://naver.me/GO6vH2er" target="_blank" rel="noopener">연금 상담 신청 →</a>
+      <button class="cta-btn" type="button" data-open-consult="상단 메인 버튼">연금 상담 신청 →</button>
       <a class="cta-btn secondary" href="https://pub.insure.or.kr/compareDis/variableInsrn/fundDay/list.do" target="_blank" rel="noopener">공시실 직접 확인 ↗</a>
     </div>
 
@@ -886,7 +999,7 @@
       <h3>내 연금, 이 수익률에 맞춰 점검해 드립니다</h3>
       <p>가입하신 연금의 현재 편입 펀드와 장기 수익률을 1:1로 비교해 드립니다.</p>
     </div>
-    <a class="cta-btn" href="https://naver.me/GO6vH2er" target="_blank" rel="noopener">연금 상담 신청 →</a>
+    <button class="cta-btn" type="button" data-open-consult="하단 상담 카드">연금 상담 신청 →</button>
   </section>
 
   <footer class="notice-box">
@@ -1266,11 +1379,12 @@
         <tr><td>기타비용 / 재간접비용</td><td>${it.ef != null ? it.ef.toFixed(4) + "%" : "-"} / ${it.ff != null ? it.ff.toFixed(4) + "%" : "-"}</td></tr>
       </table>
       <div class="modal-cta-row">
-        <a class="cta-btn" href="https://naver.me/GO6vH2er" target="_blank" rel="noopener">이 펀드로 연금 상담 신청 →</a>
+        <button class="cta-btn" type="button" id="detailConsultBtn">이 펀드로 연금 상담 신청 →</button>
       </div>
     `;
     el("modalBg").classList.add("open");
     el("modalCloseBtn").onclick = closeModal;
+    el("detailConsultBtn").onclick = () => openConsult(`${shortIns(it.i)} · ${it.n} (${it.c})`);
   }
 
   function openCompare() {
@@ -1306,12 +1420,196 @@
         </table>
       </div>
       <div class="modal-cta-row">
-        <a class="cta-btn" href="https://naver.me/GO6vH2er" target="_blank" rel="noopener">비교한 펀드로 연금 상담 신청 →</a>
+        <button class="cta-btn" type="button" id="cmpConsultBtn">비교한 펀드로 연금 상담 신청 →</button>
       </div>
     `;
     el("modalBg").classList.add("open");
     el("modalCloseBtn").onclick = closeModal;
+    el("cmpConsultBtn").onclick = () => {
+      const label = picked.map(it => `${shortIns(it.i)} ${it.n}`).join(" / ");
+      openConsult(`비교 펀드: ${label}`);
+    };
   }
+
+  // Custom 2-step consultation modal (FormSubmit masked endpoint)
+  const FORMSUBMIT_URL = "https://formsubmit.co/ajax/e4defbd3f8d3f9bff59bc7a9a31859df";
+  const cfState = {
+    step: 1,
+    context: "",
+    plan: "50만 원",
+    hasExisting: "보유 중(점검)",
+    want: "기존 연금 수익률 점검",
+    contact: "카톡 우선",
+    name: "",
+    phone: "",
+    memo: "",
+    agree: false,
+    sending: false
+  };
+
+  function fmtPhone(raw) {
+    const d = raw.replace(/\D/g, "").slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+
+  function openConsult(contextText) {
+    cfState.step = 1;
+    cfState.context = contextText || "전체 순위 페이지";
+    cfState.sending = false;
+    renderConsult();
+    el("modalBg").classList.add("open");
+  }
+
+  function renderConsult() {
+    const ctxPill = `<div class="cf-context-pill">선택 항목: ${escapeHtml(cfState.context)}</div>`;
+    if (cfState.step === 1) {
+      const plans = ["30만 원", "50만 원", "100만 원+", "일시납"];
+      const exists = ["없음(신규)", "보유 중(점검)", "잘 모름"];
+      const wants = ["기존 연금 수익률 점검", "장기 연금 비교표", "둘 다 안내"];
+      el("modalBody").innerHTML = `
+        <div class="modal-head">
+          <div>
+            <h2 class="modal-title">연금 1:1 상담 신청</h2>
+          </div>
+          <button class="modal-close" id="modalCloseBtn" aria-label="닫기">×</button>
+        </div>
+        <div class="cf-step-ind"><span class="cf-step-dot active"></span><span class="cf-step-dot"></span></div>
+        ${ctxPill}
+        <div class="cf-group">
+          <span class="cf-label">월 납입 계획</span>
+          <div class="cf-opts" id="cfPlans">${plans.map(v => `<button type="button" class="cf-opt${cfState.plan===v?" on":""}" data-v="${v}">${v}</button>`).join("")}</div>
+        </div>
+        <div class="cf-group">
+          <span class="cf-label">현재 연금·장기 자산 보유 여부</span>
+          <div class="cf-opts" id="cfExists">${exists.map(v => `<button type="button" class="cf-opt${cfState.hasExisting===v?" on":""}" data-v="${v}">${v}</button>`).join("")}</div>
+        </div>
+        <div class="cf-group">
+          <span class="cf-label">받아보고 싶은 안내</span>
+          <div class="cf-opts" id="cfWants">${wants.map(v => `<button type="button" class="cf-opt${cfState.want===v?" on":""}" data-v="${v}">${v}</button>`).join("")}</div>
+        </div>
+        <div class="cf-btn-row" style="margin-top:18px;">
+          <button type="button" class="cta-btn" id="cfNextBtn">다음 단계 →</button>
+        </div>
+      `;
+      el("modalCloseBtn").onclick = closeModal;
+      el("cfPlans").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { cfState.plan = b.dataset.v; renderConsult(); } };
+      el("cfExists").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { cfState.hasExisting = b.dataset.v; renderConsult(); } };
+      el("cfWants").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { cfState.want = b.dataset.v; renderConsult(); } };
+      el("cfNextBtn").onclick = () => { cfState.step = 2; renderConsult(); };
+      return;
+    }
+
+    if (cfState.step === 2) {
+      const contacts = ["카톡 우선", "문자", "전화"];
+      el("modalBody").innerHTML = `
+        <div class="modal-head">
+          <div>
+            <h2 class="modal-title">연락처 입력</h2>
+          </div>
+          <button class="modal-close" id="modalCloseBtn" aria-label="닫기">×</button>
+        </div>
+        <div class="cf-step-ind"><span class="cf-step-dot active"></span><span class="cf-step-dot active"></span></div>
+        ${ctxPill}
+        <div class="cf-group">
+          <label class="cf-label" for="cfName">성함</label>
+          <input id="cfName" class="cf-input" type="text" placeholder="예: 홍길동" value="${escapeHtml(cfState.name)}">
+        </div>
+        <div class="cf-group">
+          <label class="cf-label" for="cfPhone">휴대폰 번호</label>
+          <input id="cfPhone" class="cf-input" type="tel" inputmode="numeric" placeholder="010-0000-0000" value="${escapeHtml(cfState.phone)}">
+        </div>
+        <div class="cf-group">
+          <span class="cf-label">선호 연락 방식</span>
+          <div class="cf-opts" id="cfContacts">${contacts.map(v => `<button type="button" class="cf-opt${cfState.contact===v?" on":""}" data-v="${v}">${v}</button>`).join("")}</div>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label" for="cfMemo">궁금한 점 (선택)</label>
+          <input id="cfMemo" class="cf-input" type="text" placeholder="예: 현재 가입 중인 보험사, 희망 통화 시간" value="${escapeHtml(cfState.memo)}">
+        </div>
+        <label class="cf-agree">
+          <input id="cfAgree" type="checkbox" ${cfState.agree ? "checked" : ""}>
+          <span>상담 안내를 위한 개인정보(성함·연락처) 수집 및 이용에 동의합니다.</span>
+        </label>
+        <div class="cf-err" id="cfErr"></div>
+        <div class="cf-btn-row">
+          <button type="button" class="cta-btn back" id="cfBackBtn">← 이전</button>
+          <button type="button" class="cta-btn" id="cfSubmitBtn">${cfState.sending ? "접수 중..." : "상담 신청 →"}</button>
+        </div>
+      `;
+      el("modalCloseBtn").onclick = closeModal;
+      el("cfName").oninput = e => { cfState.name = e.target.value; };
+      el("cfPhone").oninput = e => { e.target.value = fmtPhone(e.target.value); cfState.phone = e.target.value; };
+      el("cfMemo").oninput = e => { cfState.memo = e.target.value; };
+      el("cfAgree").onchange = e => { cfState.agree = e.target.checked; };
+      el("cfContacts").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { cfState.contact = b.dataset.v; renderConsult(); } };
+      el("cfBackBtn").onclick = () => { cfState.step = 1; renderConsult(); };
+      el("cfSubmitBtn").onclick = submitConsult;
+      return;
+    }
+
+    el("modalBody").innerHTML = `
+      <div class="cf-done">
+        <div class="cf-done-icon">✓</div>
+        <h3>상담 신청이 접수되었습니다</h3>
+        <p>남겨주신 내용(${escapeHtml(cfState.contact)})으로 확인 후<br>순차적으로 연락드리겠습니다.</p>
+        <button type="button" class="cta-btn" id="cfDoneCloseBtn" style="min-height:46px;padding:0 28px;border:none;">순위로 돌아가기</button>
+      </div>
+    `;
+    el("cfDoneCloseBtn").onclick = closeModal;
+  }
+
+  async function submitConsult() {
+    if (cfState.sending) return;
+    const errEl = el("cfErr");
+    const name = cfState.name.trim();
+    const digits = cfState.phone.replace(/\D/g, "");
+    if (!name) { errEl.textContent = "성함을 입력해 주세요."; return; }
+    if (digits.length < 10) { errEl.textContent = "휴대폰 번호를 정확히 입력해 주세요."; return; }
+    if (!cfState.agree) { errEl.textContent = "개인정보 수집 및 이용에 동의해 주세요."; return; }
+    errEl.textContent = "";
+    cfState.sending = true;
+    el("cfSubmitBtn").textContent = "접수 중...";
+
+    try {
+      const res = await fetch(FORMSUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: `[연금 펀드 순위] ${name}님 상담 신청`,
+          _template: "table",
+          _captcha: "false",
+          "신청 경로": "전 보험사 연금 펀드 수익률 순위",
+          "선택 항목": cfState.context,
+          "월 납입 계획": cfState.plan,
+          "기존 보유 여부": cfState.hasExisting,
+          "희망 안내": cfState.want,
+          "성함": name,
+          "휴대폰 번호": cfState.phone,
+          "선호 연락 방식": cfState.contact,
+          "메모": cfState.memo || "-"
+        })
+      });
+      if (!res.ok) throw new Error("http " + res.status);
+      cfState.sending = false;
+      cfState.step = 3;
+      cfState.name = "";
+      cfState.phone = "";
+      cfState.memo = "";
+      cfState.agree = false;
+      renderConsult();
+    } catch (e) {
+      cfState.sending = false;
+      el("cfSubmitBtn").textContent = "상담 신청 →";
+      errEl.textContent = "전송 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.";
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-open-consult]");
+    if (btn) openConsult(btn.dataset.openConsult);
+  });
 
   function closeModal() { el("modalBg").classList.remove("open"); }
 
