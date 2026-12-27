@@ -2070,10 +2070,19 @@
     const avHtml = avatar
       ? `<img class="user-avatar" src="${escapeHtml(avatar)}" alt="">`
       : `<span class="user-avatar">${escapeHtml(masked[0] || "회")}</span>`;
+    const myBest = lbRows
+      .filter(r => r.user_id === currentUser.id && r.ret_cum !== null && r.ret_cum !== undefined)
+      .sort((a, b) => Number(b.ret_cum) - Number(a.ret_cum))[0];
+    const myStats = myBest ? calcRankByVal(Number(myBest.ret_cum), myBest.insurer, 6) : null;
+    const rankChip = myStats
+      ? `<button type="button" id="topRankPillBtn" style="border:1px solid #93c5fd;background:#eff6ff;color:var(--brand);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">${myStats.rank.toLocaleString()}위 · 상위 ${myStats.topPct.toFixed(1)}%</button>`
+      : "";
     bar.innerHTML = `
       <span class="user-pill">${avHtml}<span>${escapeHtml(masked)}님</span></span>
+      ${rankChip}
       <button class="ghost-btn" type="button" id="logoutBtn">로그아웃</button>
     `;
+    if (el("topRankPillBtn")) el("topRankPillBtn").onclick = () => openMyFund("");
     el("logoutBtn").onclick = async () => {
       if (sb) await sb.auth.signOut();
       currentUser = null;
@@ -2559,6 +2568,7 @@
         .limit(50);
       if (error) throw error;
       lbRows = data || [];
+      renderAuthBar();
       renderLeaderboard();
     } catch (e) {
       body.innerHTML = `<div class="lb-empty">순위표가 아직 준비 중입니다. 잠시 후 다시 확인해 주세요.</div>`;
@@ -2579,6 +2589,7 @@
             <tr>
               <th>순위</th>
               <th>회원</th>
+              <th>전체 순위 · 상위%</th>
               <th>보험사</th>
               <th>선택 펀드</th>
               <th class="num">1년</th>
@@ -2590,15 +2601,21 @@
           <tbody>
             ${lbRows.map((row, idx) => {
               const mine = currentUser && row.user_id === currentUser.id;
+              const cumVal = row.ret_cum !== null && row.ret_cum !== undefined ? Number(row.ret_cum) : null;
+              const st = cumVal !== null ? calcRankByVal(cumVal, row.insurer, 6) : null;
+              const pctBadge = st
+                ? `<span style="display:inline-block;background:#eff6ff;color:var(--brand);border:1px solid #bfdbfe;border-radius:999px;padding:2px 7px;font-size:11px;font-weight:800;white-space:nowrap;">${st.rank.toLocaleString()}위 · 상위 ${st.topPct.toFixed(1)}%</span>`
+                : `<span style="color:var(--faint);font-size:11px;">-</span>`;
               return `
                 <tr>
                   <td><span class="lb-rank${idx < 3 ? " top" : ""}">${idx + 1}</span></td>
                   <td><strong>${escapeHtml(row.display_name)}</strong>${mine ? ` <span style="font-size:10px;color:var(--brand);font-weight:800;">나</span>` : ""}</td>
+                  <td>${pctBadge}</td>
                   <td>${escapeHtml(shortIns(row.insurer))}</td>
                   <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(row.fund_name)}</td>
                   <td class="num">${fmtSignedPct(row.ret_1y !== null ? Number(row.ret_1y) : null)}</td>
                   <td class="num">${fmtSignedPct(row.ret_5y !== null ? Number(row.ret_5y) : null)}</td>
-                  <td class="num" style="color:var(--up);font-weight:800;">${fmtSignedPct(row.ret_cum !== null ? Number(row.ret_cum) : null)}</td>
+                  <td class="num" style="color:var(--up);font-weight:800;">${fmtSignedPct(cumVal)}</td>
                   <td>${mine ? `<button type="button" class="lb-del" data-del-id="${escapeHtml(row.id)}">삭제</button>` : ""}</td>
                 </tr>
               `;
