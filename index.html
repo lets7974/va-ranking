@@ -1843,7 +1843,7 @@
 
   function getMemoPlaceholder(ctx) {
     if (!ctx) return "예: 현재 가입 중인 보험사, 희망 통화 시간";
-    if (ctx.startsWith("내 펀드 비교:") || ctx.startsWith("분산 포트폴리오:")) return "예: 지금 괜찮은건지, 펀드 변경 방법, 편한 연락 시간";
+    if (ctx.startsWith("내 펀드 비교:") || ctx.startsWith("분산 포트폴리오:")) return "예: 지금 괜찮은건지, 갈아탈 수 있는 방법, 편한 연락 시간";
     if (ctx.startsWith("펀드명 미상")) return "예: 가입 시기, 펀드 확인 방법, 편한 연락 시간";
     if (ctx.startsWith("비교 펀드:")) return "예: 두 펀드 차이점, 선택 기준, 편한 연락 시간";
     return "예: 현재 가입 중인 보험사, 희망 통화 시간";
