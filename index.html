@@ -1033,14 +1033,14 @@
   }
   .mf-stat-box {
     background: #ffffff;
-    border: 1px solid #dbeafe;
+    border: 1px solid #fecaca;
     border-radius: 12px;
     padding: 11px 8px;
     text-align: center;
   }
   .mf-stat-box.pct {
-    background: #eff6ff;
-    border-color: #93c5fd;
+    background: #fef2f2;
+    border-color: #fca5a5;
   }
   .mf-stat-label {
     font-size: 11.5px;
@@ -1053,10 +1053,10 @@
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.1;
-    color: var(--brand);
+    color: var(--up);
     white-space: nowrap;
   }
-  .mf-stat-box.pct .mf-stat-val { color: #0f172a; }
+  .mf-stat-box.pct .mf-stat-val { color: var(--up); }
   .mf-stat-val small {
     font-size: 13px;
     font-weight: 700;
@@ -2276,8 +2276,9 @@
         ? `<div style="font-size:11.5px;color:#b45309;margin-top:6px;">현재 비중 합계 <strong>${totalWeight}%</strong> — 입력하신 비율 그대로 가중평균해 계산했습니다. (100%로 맞추시면 가장 정확해요)</div>`
         : "";
 
+      const ownerLabel = currentUser ? `<strong>${escapeHtml(maskName(userDisplayRaw(currentUser)))}님</strong> · ` : "";
       const headline = stats
-        ? `<div class="mf-stat-eyebrow">전체 ${stats.total.toLocaleString()}개 중 (${PERIOD_LABELS[pIdx]} 공시 기준)</div>
+        ? `<div class="mf-stat-eyebrow">${ownerLabel}전체 ${stats.total.toLocaleString()}개 중 (${PERIOD_LABELS[pIdx]} 공시 기준)</div>
            <div class="mf-stat-grid">
              <div class="mf-stat-box">
                <div class="mf-stat-label">전체 순위</div>
