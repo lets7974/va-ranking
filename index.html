@@ -1438,7 +1438,7 @@
     context: "",
     plan: "50만 원",
     hasExisting: "보유 중(점검)",
-    want: "기존 연금 수익률 점검",
+    want: "신규 상담",
     contact: "카톡 우선",
     name: "",
     phone: "",
@@ -1467,7 +1467,7 @@
     if (cfState.step === 1) {
       const plans = ["30만 원", "50만 원", "100만 원+", "일시납"];
       const exists = ["없음(신규)", "보유 중(점검)", "잘 모름"];
-      const wants = ["기존 연금 수익률 점검", "장기 연금 비교표", "둘 다 안내"];
+      const wants = ["신규 상담", "기존 가입 연금 상담", "둘 다 상담"];
       el("modalBody").innerHTML = `
         <div class="modal-head">
           <div>
@@ -1486,7 +1486,7 @@
           <div class="cf-opts" id="cfExists">${exists.map(v => `<button type="button" class="cf-opt${cfState.hasExisting===v?" on":""}" data-v="${v}">${v}</button>`).join("")}</div>
         </div>
         <div class="cf-group">
-          <span class="cf-label">받아보고 싶은 안내</span>
+          <span class="cf-label">받아보고 싶은 내용</span>
           <div class="cf-opts" id="cfWants">${wants.map(v => `<button type="button" class="cf-opt${cfState.want===v?" on":""}" data-v="${v}">${v}</button>`).join("")}</div>
         </div>
         <div class="cf-btn-row" style="margin-top:18px;">
