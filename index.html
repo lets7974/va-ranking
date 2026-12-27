@@ -1841,6 +1841,14 @@
     el("modalBg").classList.add("open");
   }
 
+  function getMemoPlaceholder(ctx) {
+    if (!ctx) return "예: 현재 가입 중인 보험사, 희망 통화 시간";
+    if (ctx.startsWith("내 펀드 비교:") || ctx.startsWith("분산 포트폴리오:")) return "예: 지금 괜찮은건지, 펀드 변경 방법, 편한 연락 시간";
+    if (ctx.startsWith("펀드명 미상")) return "예: 가입 시기, 펀드 확인 방법, 편한 연락 시간";
+    if (ctx.startsWith("비교 펀드:")) return "예: 두 펀드 차이점, 선택 기준, 편한 연락 시간";
+    return "예: 현재 가입 중인 보험사, 희망 통화 시간";
+  }
+
   function renderConsult() {
     const ctxPill = `<div class="cf-context-pill">선택 항목: ${escapeHtml(cfState.context)}</div>`;
     const modalTitle = getConsultTitle(cfState.context);
@@ -1909,7 +1917,7 @@
         </div>
         <div class="cf-group">
           <label class="cf-label" for="cfMemo">궁금한 점 (선택)</label>
-          <input id="cfMemo" class="cf-input" type="text" placeholder="예: 현재 가입 중인 보험사, 희망 통화 시간" value="${escapeHtml(cfState.memo)}">
+          <input id="cfMemo" class="cf-input" type="text" placeholder="${escapeHtml(getMemoPlaceholder(cfState.context))}" value="${escapeHtml(cfState.memo)}">
         </div>
         <label class="cf-agree">
           <input id="cfAgree" type="checkbox" ${cfState.agree ? "checked" : ""}>
