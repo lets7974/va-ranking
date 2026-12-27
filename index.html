@@ -1917,7 +1917,7 @@
         </div>
         <div class="cf-group">
           <label class="cf-label" for="cfMemo">궁금한 점 (선택)</label>
-          <input id="cfMemo" class="cf-input" type="text" placeholder="${escapeHtml(getMemoPlaceholder(cfState.context))}" value="${escapeHtml(cfState.memo)}">
+          <textarea id="cfMemo" class="cf-input" rows="3" style="font-family:inherit;min-height:84px;line-height:1.5;resize:vertical;padding-top:10px;padding-bottom:10px;" placeholder="${escapeHtml(getMemoPlaceholder(cfState.context))}">${escapeHtml(cfState.memo)}</textarea>
         </div>
         <label class="cf-agree">
           <input id="cfAgree" type="checkbox" ${cfState.agree ? "checked" : ""}>
