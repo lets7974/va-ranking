@@ -1983,6 +1983,7 @@
     code: "",
     periodIdx: 6, // 0:1년, 2:5년, 4:10년, 6:누적
     q: "",
+    dontKnow: false,
     saving: false,
     msg: "",
     err: false
@@ -2129,7 +2130,34 @@
     ];
 
     let resultHtml = "";
-    if (selected) {
+    if (mfState.dontKnow && mfState.insurer) {
+      const insAll = ITEMS.filter(x => x.i === mfState.insurer && typeof x.r[6] === "number" && !Number.isNaN(x.r[6]));
+      insAll.sort((a, b) => b.r[6] - a.r[6]);
+      const best = insAll[0];
+      const worst = insAll[insAll.length - 1];
+      const avg = insAll.length ? insAll.reduce((s, x) => s + x.r[6], 0) / insAll.length : 0;
+      const gap = (best && worst) ? (best.r[6] - worst.r[6]) : 0;
+      const maxAbs = best && worst ? Math.max(Math.abs(best.r[6]), Math.abs(worst.r[6]), Math.abs(avg), 1) : 1;
+      const w = v => Math.max(3, Math.min(100, (Math.max(0, v) / maxAbs) * 100));
+      resultHtml = `
+        <div class="mf-result-card">
+          <span class="mf-badge">${escapeHtml(shortIns(mfState.insurer))} 공시실 기준 (${escapeHtml(DATA.asOf || "2026-12-24")})</span>
+          <div class="mf-big">같은 ${escapeHtml(shortIns(mfState.insurer))} 안에서도<br>누적 <em>${gap.toFixed(1)}%p</em> 차이 납니다</div>
+          <div class="mf-sub">${best ? `최고 <strong>${escapeHtml(best.n)}</strong> (${fmtSignedPct(best.r[6])})` : ""}</div>
+          ${best && worst ? `
+          <div class="mf-cmp-list">
+            <div class="mf-cmp-row"><span>1등 펀드</span><div class="mf-cmp-track"><div class="mf-cmp-fill top" style="width:${w(best.r[6])}%"></div></div><strong style="text-align:right;color:var(--up);">${fmtSignedPct(best.r[6])}</strong></div>
+            <div class="mf-cmp-row"><span>보험사 평균</span><div class="mf-cmp-track"><div class="mf-cmp-fill me" style="width:${w(avg)}%"></div></div><strong style="text-align:right;color:var(--brand);">${fmtSignedPct(avg)}</strong></div>
+            <div class="mf-cmp-row"><span>최하위 펀드</span><div class="mf-cmp-track"><div class="mf-cmp-fill" style="width:${w(worst.r[6])}%"></div></div><span style="text-align:right;color:var(--sub);">${fmtSignedPct(worst.r[6])}</span></div>
+          </div>` : ""}
+          <p class="mf-disclaimer">※ 대부분 고객분들이 가입하신 펀드 이름을 모르십니다. 보험사 앱 화면 캡처 한 장만 보내 주시면, 내 펀드가 전체 1,814개 중 상위 몇 %인지 직접 찾아 비교해 드립니다.</p>
+          <div class="mf-actions">
+            <button type="button" class="cta-btn" id="mfUnknownConsultBtn" style="border:none;border-radius:12px;min-height:46px;justify-content:center;">내 펀드 찾아달라고 상담 신청 →</button>
+            <button type="button" class="cta-btn secondary" id="mfBackSelectBtn" style="border-radius:12px;min-height:44px;justify-content:center;">← 펀드명 직접 선택하기</button>
+          </div>
+        </div>
+      `;
+    } else if (selected) {
       const bars = stats ? (() => {
         const maxAbs = Math.max(Math.abs(stats.val), Math.abs(stats.avg), Math.abs(stats.top10Val), 1);
         const w = v => Math.max(3, Math.min(100, (Math.max(0, v) / maxAbs) * 100));
@@ -2184,27 +2212,42 @@
           ${insList.map(ins => `<option value="${escapeHtml(ins)}"${mfState.insurer===ins?" selected":""}>${escapeHtml(ins)}</option>`).join("")}
         </select>
       </div>
+      ${mfState.dontKnow ? "" : `
       <div class="cf-group">
-        <label class="cf-label" for="mfFundSearch">2. 가입 펀드 검색·선택 (${insFunds.length}개)</label>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <label class="cf-label" for="mfFundSearch" style="margin:0;">2. 가입 펀드 검색·선택 (${insFunds.length}개)</label>
+          <button type="button" id="mfDontKnowBtn" style="border:none;background:none;padding:0;color:var(--brand);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px;">내 펀드명을 잘 모르겠어요 →</button>
+        </div>
         <input id="mfFundSearch" class="cf-input" type="text" placeholder="펀드명이나 코드 일부 입력 (예: S&P, 미국, 글로벌)" value="${escapeHtml(mfState.q)}" style="margin-bottom:7px;">
         <select id="mfFundSel" class="mf-select">
           <option value="">-- 펀드를 선택하세요 --</option>
           ${insFunds.slice(0, 200).map(f => `<option value="${escapeHtml(f.c)}"${mfState.code===f.c?" selected":""}>${escapeHtml(f.n)} (누적 ${fmtSignedPct(f.r[6])})</option>`).join("")}
         </select>
-      </div>
+      </div>`}
       ${resultHtml}
     `;
 
     el("modalCloseBtn").onclick = closeModal;
     el("mfInsSel").onchange = e => { mfState.insurer = e.target.value; mfState.code = ""; mfState.q = ""; mfState.msg = ""; renderMyFundModal(); };
-    el("mfFundSearch").oninput = e => {
-      mfState.q = e.target.value;
-      const pos = e.target.selectionStart;
-      renderMyFundModal();
-      const inp = el("mfFundSearch");
-      if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (_) {} }
-    };
-    el("mfFundSel").onchange = e => { mfState.code = e.target.value; mfState.msg = ""; renderMyFundModal(); };
+    if (el("mfDontKnowBtn")) el("mfDontKnowBtn").onclick = () => { mfState.dontKnow = true; mfState.msg = ""; renderMyFundModal(); };
+    if (el("mfBackSelectBtn")) el("mfBackSelectBtn").onclick = () => { mfState.dontKnow = false; mfState.msg = ""; renderMyFundModal(); };
+    if (el("mfUnknownConsultBtn")) {
+      el("mfUnknownConsultBtn").onclick = () => {
+        openConsult(`펀드명 미상 · ${shortIns(mfState.insurer)} 내 펀드 점검 요청`);
+      };
+    }
+    if (el("mfFundSearch")) {
+      el("mfFundSearch").oninput = e => {
+        mfState.q = e.target.value;
+        const pos = e.target.selectionStart;
+        renderMyFundModal();
+        const inp = el("mfFundSearch");
+        if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (_) {} }
+      };
+    }
+    if (el("mfFundSel")) {
+      el("mfFundSel").onchange = e => { mfState.code = e.target.value; mfState.msg = ""; renderMyFundModal(); };
+    }
     el("modalBody").querySelectorAll("[data-pidx]").forEach(btn => {
       btn.onclick = () => { mfState.periodIdx = Number(btn.dataset.pidx); renderMyFundModal(); };
     });
