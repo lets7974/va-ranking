@@ -138,6 +138,20 @@
     justify-content: center;
   }
   .search-clear.show { display: inline-flex; }
+  .search-icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    padding: 0;
+  }
+  .search-icon-btn:active { background: var(--fill); }
 
   /* Filter rows */
   .filter-grid {
@@ -1175,6 +1189,12 @@
     <div class="search-box">
       <input id="searchInput" type="search" placeholder="펀드명, 보험사명, 운용사, 펀드코드 검색" autocomplete="off">
       <button id="searchClear" class="search-clear" aria-label="검색어 지우기">×</button>
+      <button id="searchIconBtn" class="search-icon-btn" type="button" aria-label="검색" onclick="document.getElementById('searchInput').focus()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
     </div>
 
     <div class="filter-grid">
