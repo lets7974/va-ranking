@@ -1839,7 +1839,7 @@
         <div class="cf-step-ind"><span class="cf-step-dot active"></span><span class="cf-step-dot"></span></div>
         ${ctxPill}
         <div class="cf-group">
-          <span class="cf-label">월 납입 계획</span>
+          <span class="cf-label">월 납입</span>
           <div class="cf-opts" id="cfPlans">${plans.map(v => `<button type="button" class="cf-opt${cfState.plan===v?" on":""}" data-v="${v}">${v}</button>`).join("")}</div>
         </div>
         <div class="cf-group">
@@ -1943,7 +1943,7 @@
           _captcha: "false",
           "신청 경로": "전 보험사 연금 펀드 수익률 순위",
           "선택 항목": cfState.context,
-          "월 납입 계획": cfState.plan,
+          "월 납입": cfState.plan,
           "기존 보유 여부": cfState.hasExisting,
           "희망 안내": cfState.want,
           "성함": name,
