@@ -1981,6 +1981,7 @@
   const mfState = {
     insurer: "",
     code: "",
+    allocs: [], // [{ code, weight }] — 분산투자 포트폴리오 (최대 5개)
     periodIdx: 6, // 0:1년, 2:5년, 4:10년, 6:누적
     q: "",
     dontKnow: false,
@@ -2051,22 +2052,54 @@
     if (error) alert("카카오 로그인 연결 중 오류가 발생했습니다: " + error.message);
   }
 
-  function calcRank(fund, pIdx) {
-    const val = fund.r[pIdx];
+  function calcRankByVal(val, insurer, pIdx) {
     if (val === null || val === undefined || Number.isNaN(val)) return null;
     const allVals = ITEMS.map(x => x.r[pIdx]).filter(v => v !== null && v !== undefined && !Number.isNaN(v)).sort((a, b) => b - a);
     const total = allVals.length;
+    if (!total) return null;
     const rank = allVals.filter(v => v > val).length + 1;
     const topPct = Math.max(0.1, (rank / total) * 100);
     const avg = allVals.reduce((s, v) => s + v, 0) / total;
     const top10Idx = Math.max(0, Math.floor(total * 0.1) - 1);
     const top10Val = allVals[top10Idx];
 
-    const insVals = ITEMS.filter(x => x.i === fund.i).map(x => x.r[pIdx]).filter(v => v !== null && v !== undefined && !Number.isNaN(v)).sort((a, b) => b - a);
+    const insVals = ITEMS.filter(x => x.i === insurer).map(x => x.r[pIdx]).filter(v => v !== null && v !== undefined && !Number.isNaN(v)).sort((a, b) => b - a);
     const insTotal = insVals.length;
-    const insRank = insVals.filter(v => v > val).length + 1;
+    const insRank = insTotal ? insVals.filter(v => v > val).length + 1 : 0;
 
     return { val, rank, total, topPct, avg, top10Val, insRank, insTotal };
+  }
+
+  function calcRank(fund, pIdx) {
+    return calcRankByVal(fund.r[pIdx], fund.i, pIdx);
+  }
+
+  function calcPortfolioMetric(entries, pIdx) {
+    // entries: [{ fund, weight }]
+    let usedWeight = 0;
+    let weightedSum = 0;
+    let missingCount = 0;
+    for (const e of entries) {
+      const v = e.fund && e.fund.r ? e.fund.r[pIdx] : null;
+      const w = Math.max(0, Number(e.weight) || 0);
+      if (w <= 0) continue;
+      if (v === null || v === undefined || Number.isNaN(v)) {
+        missingCount++;
+        continue;
+      }
+      usedWeight += w;
+      weightedSum += v * w;
+    }
+    if (usedWeight <= 0) return { val: null, missingCount, usedWeight: 0 };
+    return { val: weightedSum / usedWeight, missingCount, usedWeight };
+  }
+
+  function evenDistributeAllocs() {
+    const n = mfState.allocs.length;
+    if (!n) return;
+    const base = Math.floor(100 / n);
+    let rem = 100 - base * n;
+    mfState.allocs.forEach((a, i) => { a.weight = base + (i < rem ? 1 : 0); });
   }
 
   function fmtSignedPct(v) {
@@ -2102,7 +2135,12 @@
     }
     if (prefillCode) {
       const f = ITEMS.find(x => x.c === prefillCode);
-      if (f) { mfState.insurer = f.i; mfState.code = f.c; }
+      if (f) {
+        mfState.insurer = f.i;
+        mfState.code = f.c;
+        mfState.allocs = [{ code: f.c, weight: 100 }];
+        mfState.dontKnow = false;
+      }
     } else if (!mfState.insurer) {
       const firstIns = Array.from(new Set(ITEMS.map(x => x.i))).sort()[0];
       mfState.insurer = firstIns || "";
@@ -2120,8 +2158,16 @@
       .sort((a, b) => (b.r[6] ?? -9999) - (a.r[6] ?? -9999));
 
     const selected = ITEMS.find(x => x.c === mfState.code) || null;
+    const pfEntries = mfState.allocs
+      .map(a => ({ code: a.code, weight: Math.max(0, Math.min(100, Number(a.weight) || 0)), fund: ITEMS.find(x => x.c === a.code) }))
+      .filter(e => !!e.fund);
+    const totalWeight = pfEntries.reduce((s, e) => s + e.weight, 0);
+    const isPortfolio = pfEntries.length >= 2;
+    const activeEntries = pfEntries.length > 0 ? pfEntries : (selected ? [{ code: selected.c, weight: 100, fund: selected }] : []);
     const pIdx = mfState.periodIdx;
-    const stats = selected ? calcRank(selected, pIdx) : null;
+    const pfMetric = activeEntries.length ? calcPortfolioMetric(activeEntries, pIdx) : { val: null, missingCount: 0, usedWeight: 0 };
+    const stats = pfMetric.val !== null ? calcRankByVal(pfMetric.val, mfState.insurer, pIdx) : null;
+    const primaryFund = activeEntries.length ? [...activeEntries].sort((a, b) => b.weight - a.weight)[0].fund : null;
     const pTabs = [
       { idx: 0, label: "1년" },
       { idx: 2, label: "5년" },
@@ -2157,35 +2203,43 @@
           </div>
         </div>
       `;
-    } else if (selected) {
+    } else if (activeEntries.length > 0) {
       const bars = stats ? (() => {
         const maxAbs = Math.max(Math.abs(stats.val), Math.abs(stats.avg), Math.abs(stats.top10Val), 1);
         const w = v => Math.max(3, Math.min(100, (Math.max(0, v) / maxAbs) * 100));
         return `
           <div class="mf-cmp-list">
-            <div class="mf-cmp-row"><span>내 선택 펀드</span><div class="mf-cmp-track"><div class="mf-cmp-fill me" style="width:${w(stats.val)}%"></div></div><strong style="text-align:right;color:var(--brand);">${fmtSignedPct(stats.val)}</strong></div>
+            <div class="mf-cmp-row"><span>${isPortfolio ? "내 분산 포트폴리오" : "내 선택 펀드"}</span><div class="mf-cmp-track"><div class="mf-cmp-fill me" style="width:${w(stats.val)}%"></div></div><strong style="text-align:right;color:var(--brand);">${fmtSignedPct(stats.val)}</strong></div>
             <div class="mf-cmp-row"><span>전체 평균</span><div class="mf-cmp-track"><div class="mf-cmp-fill" style="width:${w(stats.avg)}%"></div></div><span style="text-align:right;color:var(--sub);">${fmtSignedPct(stats.avg)}</span></div>
             <div class="mf-cmp-row"><span>상위 10%선</span><div class="mf-cmp-track"><div class="mf-cmp-fill top" style="width:${w(stats.top10Val)}%"></div></div><strong style="text-align:right;color:var(--up);">${fmtSignedPct(stats.top10Val)}</strong></div>
           </div>
         `;
-      })() : `<div class="mf-sub" style="margin-top:8px;">이 펀드는 아직 해당 기간(${PERIOD_LABELS[pIdx]}) 공시 수익률이 없습니다.</div>`;
+      })() : `<div class="mf-sub" style="margin-top:8px;">선택하신 펀드는 아직 해당 기간(${PERIOD_LABELS[pIdx]}) 공시 수익률이 없습니다.</div>`;
+
+      const missingNote = (stats && pfMetric.missingCount > 0)
+        ? `<div style="font-size:11.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 9px;margin-top:8px;">※ 해당 기간(${PERIOD_LABELS[pIdx]}) 공시 이력이 없는 펀드 ${pfMetric.missingCount}개는 제외하고 나머지 비중을 재환산해 계산했습니다.</div>`
+        : "";
+      const weightWarn = (isPortfolio && totalWeight !== 100)
+        ? `<div style="font-size:11.5px;color:#b45309;margin-top:6px;">현재 비중 합계 <strong>${totalWeight}%</strong> — 입력하신 비율 그대로 가중평균해 계산했습니다. (100%로 맞추시면 가장 정확해요)</div>`
+        : "";
 
       const headline = stats
-        ? `<div class="mf-big">전체 ${stats.total.toLocaleString()}개 중 <em>${stats.rank}위</em> · 상위 <em>${stats.topPct.toFixed(1)}%</em></div>
-           <div class="mf-sub">${escapeHtml(shortIns(selected.i))} 내 ${stats.insTotal}개 중 <strong>${stats.insRank}위</strong> · ${PERIOD_LABELS[pIdx]} 공시 수익률 <strong>${fmtSignedPct(stats.val)}</strong></div>`
-        : `<div class="mf-big">${escapeHtml(selected.n)}</div>`;
+        ? `<div class="mf-big">전체 ${stats.total.toLocaleString()}개 중 <em>${stats.rank}위</em>${isPortfolio ? " 수준" : ""} · 상위 <em>${stats.topPct.toFixed(1)}%</em></div>
+           <div class="mf-sub">${escapeHtml(shortIns(mfState.insurer))} 내 ${stats.insTotal}개 중 <strong>${stats.insRank}위</strong> · ${isPortfolio ? `${activeEntries.length}개 펀드 가중평균 ` : ""}${PERIOD_LABELS[pIdx]} 공시 <strong>${fmtSignedPct(stats.val)}</strong></div>
+           ${weightWarn}${missingNote}`
+        : `<div class="mf-big">${escapeHtml(isPortfolio ? `${activeEntries.length}개 펀드 분산` : activeEntries[0].fund.n)}</div>`;
 
       const saveBtn = currentUser
-        ? `<button type="button" class="cta-btn" id="mfSaveBtn" style="border:none;border-radius:12px;min-height:46px;">${mfState.saving ? "등록 중..." : "내 펀드로 회원 순위표에 등록하기"}</button>`
+        ? `<button type="button" class="cta-btn" id="mfSaveBtn" style="border:none;border-radius:12px;min-height:46px;">${mfState.saving ? "등록 중..." : (isPortfolio ? "내 포트폴리오 회원 순위표에 등록하기" : "내 펀드로 회원 순위표에 등록하기")}</button>`
         : `<button type="button" class="kakao-btn big" id="mfKakaoBtn">${kakaoIconSvg()}카카오 3초 로그인하고 내 순위 저장</button>`;
 
       resultHtml = `
         <div class="mf-result-card">
-          <span class="mf-badge">선택 펀드 기준 · 생명보험협회 공시실 (${escapeHtml(DATA.asOf || "2026-12-24")})</span>
+          <span class="mf-badge">${isPortfolio ? `${activeEntries.length}개 펀드 가중평균 · ` : "선택 펀드 기준 · "}생명보험협회 공시실 (${escapeHtml(DATA.asOf || "2026-12-24")})</span>
           <div class="mf-period-tabs">${pTabs.map(t => `<button type="button" class="mf-ptab${pIdx===t.idx?" on":""}" data-pidx="${t.idx}">${t.label}</button>`).join("")}</div>
           ${headline}
           ${bars}
-          <p class="mf-disclaimer">※ 실제 본인 계좌 수익률은 가입 시점·월납 여부·펀드 변경·사업비 등에 따라 위 공시 펀드 수익률과 다를 수 있습니다. 직접 숫자 입력은 받지 않으며 공시 데이터로만 자동 산출됩니다.</p>
+          <p class="mf-disclaimer">※ 실제 본인 계좌 수익률은 가입 시점·월납 여부·펀드 변경·사업비 등에 따라 위 공시 수익률(가중평균)과 다를 수 있습니다. 직접 수익률 입력은 받지 않으며 공시 데이터로만 자동 산출됩니다.</p>
           ${mfState.msg ? `<div class="mf-msg${mfState.err ? " err" : ""}">${escapeHtml(mfState.msg)}</div>` : ""}
           <div class="mf-actions">
             ${saveBtn}
@@ -2195,7 +2249,7 @@
         </div>
       `;
     } else {
-      resultHtml = `<div class="lb-empty" style="margin-top:12px;">가입하신 보험사와 편입 펀드를 선택하면<br><strong>전체 1,814개 중 상위 몇 %인지</strong> 바로 계산됩니다.</div>`;
+      resultHtml = `<div class="lb-empty" style="margin-top:12px;">가입하신 보험사와 편입 펀드(최대 5개 분산 가능)를 선택하면<br><strong>전체 1,814개 중 상위 몇 %인지</strong> 바로 계산됩니다.</div>`;
     }
 
     el("modalBody").innerHTML = `
@@ -2219,16 +2273,40 @@
           <button type="button" id="mfDontKnowBtn" style="border:none;background:none;padding:0;color:var(--brand);font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px;">내 펀드명을 잘 모르겠어요 →</button>
         </div>
         <input id="mfFundSearch" class="cf-input" type="text" placeholder="펀드명이나 코드 일부 입력 (예: S&P, 미국, 글로벌)" value="${escapeHtml(mfState.q)}" style="margin-bottom:7px;">
-        <select id="mfFundSel" class="mf-select">
-          <option value="">-- 펀드를 선택하세요 --</option>
-          ${insFunds.slice(0, 200).map(f => `<option value="${escapeHtml(f.c)}"${mfState.code===f.c?" selected":""}>${escapeHtml(f.n)} (누적 ${fmtSignedPct(f.r[6])})</option>`).join("")}
-        </select>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select id="mfFundSel" class="mf-select" style="flex:1;min-width:0;">
+            <option value="">-- ${pfEntries.length ? "추가할 펀드를 선택하세요" : "펀드를 선택하세요"} --</option>
+            ${insFunds.slice(0, 200).map(f => `<option value="${escapeHtml(f.c)}"${(!pfEntries.length && mfState.code===f.c)?" selected":""}>${escapeHtml(f.n)} (누적 ${fmtSignedPct(f.r[6])})</option>`).join("")}
+          </select>
+          ${pfEntries.length < 5 ? `<button type="button" id="mfAddFundBtn" style="flex-shrink:0;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--brand);background:#fff;color:var(--brand);font-size:13px;font-weight:700;cursor:pointer;">+ 추가</button>` : ""}
+        </div>
+        ${pfEntries.length ? `
+          <div style="margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#f8fafc;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12px;">
+              <span style="font-weight:700;color:var(--text);">선택한 펀드 비중 (${pfEntries.length}/5개)</span>
+              <span style="display:flex;align-items:center;gap:6px;">
+                ${pfEntries.length >= 2 ? `<button type="button" id="mfEvenBtn" style="border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:600;color:var(--sub);cursor:pointer;">균등배분</button>` : ""}
+                <strong style="color:${totalWeight===100?"#059669":"#b45309"};">합계 ${totalWeight}%${totalWeight===100?" ✓":""}</strong>
+              </span>
+            </div>
+            ${pfEntries.map((e, idx) => `
+              <div style="display:flex;align-items:center;gap:6px;padding:6px 0;${idx>0?"border-top:1px dashed var(--line);":""}">
+                <div style="flex:1;min-width:0;font-size:12.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(e.fund.n)}</div>
+                <div style="display:flex;align-items:center;gap:3px;flex-shrink:0;">
+                  <input type="number" min="0" max="100" step="1" inputmode="numeric" data-widx="${idx}" value="${e.weight}" style="width:54px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;text-align:right;font-size:13px;font-weight:700;background:#fff;">
+                  <span style="font-size:12px;color:var(--sub);">%</span>
+                </div>
+                <button type="button" data-rmidx="${idx}" aria-label="삭제" style="border:none;background:none;color:var(--faint);font-size:18px;line-height:1;padding:2px 5px;cursor:pointer;">×</button>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
       </div>`}
       ${resultHtml}
     `;
 
     el("modalCloseBtn").onclick = closeModal;
-    el("mfInsSel").onchange = e => { mfState.insurer = e.target.value; mfState.code = ""; mfState.q = ""; mfState.msg = ""; renderMyFundModal(); };
+    el("mfInsSel").onchange = e => { mfState.insurer = e.target.value; mfState.code = ""; mfState.allocs = []; mfState.q = ""; mfState.msg = ""; renderMyFundModal(); };
     if (el("mfDontKnowBtn")) el("mfDontKnowBtn").onclick = () => { mfState.dontKnow = true; mfState.msg = ""; renderMyFundModal(); };
     if (el("mfBackSelectBtn")) el("mfBackSelectBtn").onclick = () => { mfState.dontKnow = false; mfState.msg = ""; renderMyFundModal(); };
     if (el("mfUnknownConsultBtn")) {
@@ -2245,19 +2323,81 @@
         if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (_) {} }
       };
     }
+    const addSelectedFund = (code) => {
+      if (!code) return;
+      if (mfState.allocs.some(a => a.code === code)) {
+        mfState.msg = "이미 추가된 펀드입니다.";
+        mfState.err = true;
+        renderMyFundModal();
+        return;
+      }
+      if (mfState.allocs.length >= 5) {
+        mfState.msg = "최대 5개 펀드까지 분산 설정할 수 있습니다.";
+        mfState.err = true;
+        renderMyFundModal();
+        return;
+      }
+      const nextWeight = mfState.allocs.length === 0 ? 100 : Math.max(0, 100 - mfState.allocs.reduce((s, a) => s + (Number(a.weight) || 0), 0));
+      mfState.allocs.push({ code, weight: nextWeight });
+      if (mfState.allocs.length >= 2 && nextWeight === 0) evenDistributeAllocs();
+      mfState.code = code;
+      mfState.msg = "";
+      mfState.err = false;
+      renderMyFundModal();
+    };
     if (el("mfFundSel")) {
-      el("mfFundSel").onchange = e => { mfState.code = e.target.value; mfState.msg = ""; renderMyFundModal(); };
+      el("mfFundSel").onchange = e => {
+        const val = e.target.value;
+        if (val && pfEntries.length === 0) addSelectedFund(val);
+        else mfState.code = val;
+      };
     }
+    if (el("mfAddFundBtn")) {
+      el("mfAddFundBtn").onclick = () => {
+        const selVal = el("mfFundSel") ? el("mfFundSel").value : "";
+        if (!selVal) {
+          mfState.msg = "추가할 펀드를 먼저 선택해 주세요.";
+          mfState.err = true;
+          renderMyFundModal();
+          return;
+        }
+        addSelectedFund(selVal);
+      };
+    }
+    if (el("mfEvenBtn")) {
+      el("mfEvenBtn").onclick = () => { evenDistributeAllocs(); mfState.msg = ""; renderMyFundModal(); };
+    }
+    el("modalBody").querySelectorAll("[data-widx]").forEach(inp => {
+      inp.onchange = () => {
+        const idx = Number(inp.dataset.widx);
+        const v = Math.max(0, Math.min(100, Math.round(Number(inp.value) || 0)));
+        if (mfState.allocs[idx]) mfState.allocs[idx].weight = v;
+        mfState.msg = "";
+        renderMyFundModal();
+      };
+    });
+    el("modalBody").querySelectorAll("[data-rmidx]").forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.rmidx);
+        mfState.allocs.splice(idx, 1);
+        if (mfState.allocs.length === 1) mfState.allocs[0].weight = 100;
+        mfState.msg = "";
+        renderMyFundModal();
+      };
+    });
     el("modalBody").querySelectorAll("[data-pidx]").forEach(btn => {
       btn.onclick = () => { mfState.periodIdx = Number(btn.dataset.pidx); renderMyFundModal(); };
     });
     if (el("mfKakaoBtn")) el("mfKakaoBtn").onclick = () => startKakaoLogin(true);
-    if (el("mfSaveBtn")) el("mfSaveBtn").onclick = () => saveMemberFund(selected);
-    if (el("mfShareBtn") && selected && stats) {
+    if (el("mfSaveBtn")) el("mfSaveBtn").onclick = () => saveMemberFund(activeEntries);
+    if (el("mfShareBtn") && activeEntries.length && stats) {
       el("mfShareBtn").onclick = async () => {
         const shareUrl = "https://va-ranking.vercel.app/?open=myfund";
         const pLabel = PERIOD_LABELS[pIdx];
-        const shareText = `내 연금 펀드, 전체 ${stats.total.toLocaleString()}개 중 상위 ${stats.topPct.toFixed(1)}% (${stats.rank}위) 나왔어요!\n${shortIns(selected.i)} · ${selected.n}\n(공시 ${pLabel} ${fmtSignedPct(stats.val)})\n\n너는 상위 몇 %야? 카카오 3초 확인 👇\n${shareUrl}`;
+        const summaryLine = isPortfolio
+          ? `${shortIns(mfState.insurer)} · ${activeEntries.length}개 펀드 분산 (${activeEntries.map(e => `${e.fund.n} ${e.weight}%`).join(", ")})`
+          : `${shortIns(mfState.insurer)} · ${activeEntries[0].fund.n}`;
+        const shareText = `내 연금 ${isPortfolio ? "포트폴리오" : "펀드"}, 전체 ${stats.total.toLocaleString()}개 중 상위 ${stats.topPct.toFixed(1)}% (${stats.rank}위${isPortfolio ? " 수준" : ""}) 나왔어요!\n${summaryLine}\n(공시 ${pLabel} ${fmtSignedPct(stats.val)})\n\n너는 상위 몇 %야? 카카오 3초 확인 👇\n${shareUrl}`;
         if (navigator.share) {
           try {
             await navigator.share({ title: "내 연금 펀드 상위 몇 %?", text: shareText });
@@ -2290,31 +2430,44 @@
         renderMyFundModal();
       };
     }
-    if (el("mfConsultBtn") && selected) {
+    if (el("mfConsultBtn") && activeEntries.length) {
       el("mfConsultBtn").onclick = () => {
-        const s = calcRank(selected, mfState.periodIdx);
-        const pctTxt = s ? ` · ${PERIOD_LABELS[mfState.periodIdx]} 상위 ${s.topPct.toFixed(1)}%` : "";
-        openConsult(`내 펀드 비교: ${shortIns(selected.i)} ${selected.n}${pctTxt}`);
+        const pctTxt = stats ? ` · ${PERIOD_LABELS[mfState.periodIdx]} 상위 ${stats.topPct.toFixed(1)}%` : "";
+        const label = isPortfolio
+          ? `분산 포트폴리오: ${shortIns(mfState.insurer)} (${activeEntries.map(e => `${e.fund.n} ${e.weight}%`).join(" / ")})${pctTxt}`
+          : `내 펀드 비교: ${shortIns(mfState.insurer)} ${activeEntries[0].fund.n}${pctTxt}`;
+        openConsult(label);
       };
     }
   }
 
-  async function saveMemberFund(fund) {
-    if (!fund || !currentUser || !sb || mfState.saving) return;
+  async function saveMemberFund(entries) {
+    if (!entries || !entries.length || !currentUser || !sb || mfState.saving) return;
     mfState.saving = true;
     mfState.msg = "";
     mfState.err = false;
     renderMyFundModal();
     try {
+      const sorted = [...entries].sort((a, b) => b.weight - a.weight);
+      const isPortfolio = sorted.length >= 2;
+      const m1 = calcPortfolioMetric(sorted, 0);
+      const m5 = calcPortfolioMetric(sorted, 2);
+      const mc = calcPortfolioMetric(sorted, 6);
+      const fundCode = isPortfolio
+        ? ("PF:" + [...sorted].sort((a, b) => a.code.localeCompare(b.code)).map(e => `${e.code}:${e.weight}`).join(",")).slice(0, 120)
+        : sorted[0].fund.c;
+      const fundName = isPortfolio
+        ? `${sorted[0].fund.n} ${sorted[0].weight}% 외 ${sorted.length - 1}개 (분산)`
+        : sorted[0].fund.n;
       const payload = {
         user_id: currentUser.id,
         display_name: maskName(userDisplayRaw(currentUser)),
-        insurer: fund.i,
-        fund_code: fund.c,
-        fund_name: fund.n,
-        ret_1y: fund.r[0] ?? null,
-        ret_5y: fund.r[2] ?? null,
-        ret_cum: fund.r[6] ?? null,
+        insurer: sorted[0].fund.i,
+        fund_code: fundCode,
+        fund_name: fundName,
+        ret_1y: m1.val !== null ? Number(m1.val.toFixed(2)) : null,
+        ret_5y: m5.val !== null ? Number(m5.val.toFixed(2)) : null,
+        ret_cum: mc.val !== null ? Number(mc.val.toFixed(2)) : null,
         updated_at: new Date().toISOString()
       };
       const { error } = await sb.from("member_funds").upsert(payload, { onConflict: "user_id,fund_code" });
