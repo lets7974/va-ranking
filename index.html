@@ -1465,7 +1465,7 @@
   function renderConsult() {
     const ctxPill = `<div class="cf-context-pill">선택 항목: ${escapeHtml(cfState.context)}</div>`;
     if (cfState.step === 1) {
-      const plans = ["30만 원", "50만 원", "100만 원+", "일시납"];
+      const plans = ["30만 원", "50만 원", "100만 원+"];
       const exists = ["없음(신규)", "보유 중(점검)", "잘 모름"];
       const wants = ["신규 상담", "기존 가입 연금 상담", "둘 다 상담"];
       el("modalBody").innerHTML = `
