@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://va-ranking.vercel.app/sitemap.xml
