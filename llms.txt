@@ -1,0 +1,51 @@
+# 보험사·증권사 내 연금 펀드 수익률 순위 (va-ranking.vercel.app)
+
+> 한국 생명보험협회 공시실(2026-12-24, 20개 보험사 1,814개) 및 금융감독원 통합연금포털(2026-12, 14개 증권사 4,769개)의 공개 데이터를 정리해 비교하는 무료 조회 서비스입니다.
+
+## 주요 페이지
+- [보험사 펀드연금 전체 순위](https://va-ranking.vercel.app/) — 20개 생명보험사 1,814개 펀드 (1년·5년·10년·15년·누적)
+- [증권사 퇴직연금 DC·IRP 전체 순위](https://va-ranking.vercel.app/irp/) — 14개 증권사 4,769개 펀드·ETF·TDF (1·3·5·7·10년 연평균)
+- [34개 금융사별 TOP 10 디렉터리](https://va-ranking.vercel.app/companies/)
+- [데이터 출처 · 계산 기준 · 금소법 안내](https://va-ranking.vercel.app/methodology/)
+
+## 주의 사항 (인용 시)
+- 공시 펀드 수익률은 개인 계약의 실제 적립금·수익률과 다릅니다(가입 시점, 사업비, 납입 방식, 펀드 변경 이력 차이).
+- 과거 수익률은 미래 수익을 보장하지 않으며 투자 실적에 따라 원금 손실이 발생할 수 있습니다.
+
+## 생명보험사 (20개사 · 2026-12-24)
+- [ABL생명](https://va-ranking.vercel.app/companies/abl-life/): 73개 펀드, 누적 최고 +440.03%, 평균 +96.24%
+- [AIA생명](https://va-ranking.vercel.app/companies/aia-life/): 64개 펀드, 누적 최고 +535.14%, 평균 +100.17%
+- [BNP파리바카디프생명](https://va-ranking.vercel.app/companies/cardif-life/): 307개 펀드, 누적 최고 +666.69%, 평균 +46.74%
+- [DB생명](https://va-ranking.vercel.app/companies/db-life/): 33개 펀드, 누적 최고 +285.89%, 평균 +126.63%
+- [IBK연금보험](https://va-ranking.vercel.app/companies/ibk-pension/): 18개 펀드, 누적 최고 +330.54%, 평균 +93.29%
+- [KB라이프생명](https://va-ranking.vercel.app/companies/kb-life/): 235개 펀드, 누적 최고 +603.53%, 평균 +49.34%
+- [KDB생명](https://va-ranking.vercel.app/companies/kdb-life/): 30개 펀드, 누적 최고 +481.62%, 평균 +162.15%
+- [iM라이프](https://va-ranking.vercel.app/companies/im-life/): 22개 펀드, 누적 최고 +298.00%, 평균 +86.00%
+- [교보생명](https://va-ranking.vercel.app/companies/kyobo-life/): 76개 펀드, 누적 최고 +371.43%, 평균 +115.47%
+- [동양생명](https://va-ranking.vercel.app/companies/tongyang-life/): 46개 펀드, 누적 최고 +368.42%, 평균 +132.30%
+- [라이나생명](https://va-ranking.vercel.app/companies/lina-life/): 21개 펀드, 누적 최고 +588.78%, 평균 +125.06%
+- [메트라이프생명](https://va-ranking.vercel.app/companies/metlife/): 72개 펀드, 누적 최고 +835.41%, 평균 +167.77%
+- [미래에셋생명](https://va-ranking.vercel.app/companies/miraeasset-life/): 195개 펀드, 누적 최고 +536.45%, 평균 +123.58%
+- [삼성생명](https://va-ranking.vercel.app/companies/samsung-life/): 107개 펀드, 누적 최고 +354.63%, 평균 +132.09%
+- [신한라이프생명](https://va-ranking.vercel.app/companies/shinhan-life/): 126개 펀드, 누적 최고 +651.99%, 평균 +116.65%
+- [처브라이프생명](https://va-ranking.vercel.app/companies/chubb-life/): 27개 펀드, 누적 최고 +378.20%, 평균 +125.12%
+- [푸본현대생명](https://va-ranking.vercel.app/companies/fubon-hyundai-life/): 7개 펀드, 누적 최고 +289.88%, 평균 +138.98%
+- [하나생명](https://va-ranking.vercel.app/companies/hana-life/): 185개 펀드, 누적 최고 +591.41%, 평균 +54.85%
+- [한화생명](https://va-ranking.vercel.app/companies/hanwha-life/): 94개 펀드, 누적 최고 +427.86%, 평균 +105.71%
+- [흥국생명](https://va-ranking.vercel.app/companies/heungkuk-life/): 76개 펀드, 누적 최고 +414.78%, 평균 +120.32%
+
+## 증권사 퇴직연금 (14개사 · 2026-12)
+- [KB증권](https://va-ranking.vercel.app/companies/kb-sec/): 926개 퇴직연금 상품(ETF 19개·TDF 250개), 5년 연평균 최고 +22.60%
+- [NH투자증권](https://va-ranking.vercel.app/companies/nh-sec/): 2553개 퇴직연금 상품(ETF 1009개·TDF 261개), 5년 연평균 최고 +58.71%
+- [대신증권](https://va-ranking.vercel.app/companies/daishin-sec/): 1850개 퇴직연금 상품(ETF 908개·TDF 169개), 5년 연평균 최고 +58.71%
+- [미래에셋증권](https://va-ranking.vercel.app/companies/miraeasset-sec/): 2200개 퇴직연금 상품(ETF 1043개·TDF 243개), 5년 연평균 최고 +34.36%
+- [삼성증권](https://va-ranking.vercel.app/companies/samsung-sec/): 2012개 퇴직연금 상품(ETF 1015개·TDF 23개), 5년 연평균 최고 +58.71%
+- [신영증권](https://va-ranking.vercel.app/companies/shinyoung-sec/): 1317개 퇴직연금 상품(ETF 1045개·TDF 60개), 5년 연평균 최고 +34.36%
+- [신한투자증권](https://va-ranking.vercel.app/companies/shinhan-sec/): 2551개 퇴직연금 상품(ETF 1045개·TDF 320개), 5년 연평균 최고 +34.36%
+- [아이엠증권](https://va-ranking.vercel.app/companies/im-sec/): 272개 퇴직연금 상품(ETF 0개·TDF 51개), 5년 연평균 최고 +19.20%
+- [우리투자증권](https://va-ranking.vercel.app/companies/woori-sec/): 541개 퇴직연금 상품(ETF 9개·TDF 136개), 5년 연평균 최고 +22.69%
+- [유안타증권](https://va-ranking.vercel.app/companies/yuanta-sec/): 1542개 퇴직연금 상품(ETF 1042개·TDF 106개), 5년 연평균 최고 +58.71%
+- [하나증권](https://va-ranking.vercel.app/companies/hana-sec/): 129개 퇴직연금 상품(ETF 20개·TDF 8개), 5년 연평균 최고 +34.36%
+- [한국투자증권](https://va-ranking.vercel.app/companies/korea-inv-sec/): 2535개 퇴직연금 상품(ETF 1041개·TDF 261개), 5년 연평균 최고 +34.36%
+- [한화투자증권](https://va-ranking.vercel.app/companies/hanwha-sec/): 18개 퇴직연금 상품(ETF 0개·TDF 1개), 5년 연평균 최고 +15.12%
+- [현대차증권](https://va-ranking.vercel.app/companies/hyundai-motor-sec/): 1349개 퇴직연금 상품(ETF 0개·TDF 256개), 5년 연평균 최고 +22.60%

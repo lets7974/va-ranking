@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>데이터 기준 · 출처 및 금소법 안내 | 연금 펀드 수익률 순위</title>
+<meta name="description" content="생명보험협회·금융감독원 통합연금포털 공시 기준, 결측치 정제 원칙, 공시 수익률과 실제 계약 수익률 차이, 금융소비자보호법 필수 안내.">
+<link rel="canonical" href="https://va-ranking.vercel.app/methodology/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://va-ranking.vercel.app/methodology/">
+<meta property="og:title" content="데이터 기준 · 출처 및 금소법 안내 | 연금 펀드 수익률 순위">
+<meta property="og:description" content="생명보험협회·금융감독원 통합연금포털 공시 기준, 결측치 정제 원칙, 공시 수익률과 실제 계약 수익률 차이, 금융소비자보호법 필수 안내.">
+<meta property="og:image" content="https://va-ranking.vercel.app/og-image.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="데이터 기준 · 출처 및 금소법 안내 | 연금 펀드 수익률 순위">
+<meta name="twitter:description" content="생명보험협회·금융감독원 통합연금포털 공시 기준, 결측치 정제 원칙, 공시 수익률과 실제 계약 수익률 차이, 금융소비자보호법 필수 안내.">
+<meta name="twitter:image" content="https://va-ranking.vercel.app/og-image.png?v=4">
+<meta name="theme-color" content="#254F99">
+<link rel="icon" href="/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공시 수익률과 내 계좌 수익률은 왜 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "공시 수익률은 펀드 자체 기준가의 기간 변동률입니다. 실제 계약 적립금은 가입 시점, 납입 방식, 사업비·위험보험료, 펀드 변경 이력에 따라 다르게 계산됩니다."}}, {"@type": "Question", "name": "수익률 순위는 보험사 전체를 평가하는 점수인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 특정 시점 기준 공시된 개별 펀드 수익률을 내림차순으로 정렬한 참고 자료이며, 보험사나 증권사의 건전성·서비스 평가가 아닙니다."}}, {"@type": "Question", "name": "신설 펀드의 수익률이 비어 있는(-) 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "운용 기간이 짧아 해당 기간 데이터가 없는 경우 가짜 0.00%로 왜곡하지 않고 미표기(-)로 처리합니다."}}, {"@type": "Question", "name": "카카오 로그인 시 어떤 정보가 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "닉네임(마스킹 표시)과 선택한 펀드 공시 비교 정보만 저장되며, 개인 계좌 수익률을 임의로 직접 입력받는 기능은 운영하지 않습니다."}}]}</script>
+<style>
+  :root {
+    --ground: #F5F7FA;
+    --card: #FFFFFF;
+    --fill: #F2F4F7;
+    --line: #E5E8EB;
+    --text: #111214;
+    --sub: #4E5968;
+    --quiet: #6B7684;
+    --brand: #254F99;
+    --brand-soft: #EEF3FB;
+    --up: #D93025;
+    --down: #1769E0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--ground);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px 48px; }
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .topbar-inner {
+    max-width: 960px; margin: 0 auto; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; font-size: 15px; color: var(--text); }
+  .brand span { color: var(--brand); }
+  .nav { display: flex; gap: 14px; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+  .nav a { color: var(--sub); }
+  .nav a.active { color: var(--brand); }
+  .crumb { font-size: 12.5px; color: var(--quiet); margin: 18px 0 8px; }
+  .crumb a { color: var(--quiet); }
+  .hero {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 22px; margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: var(--brand); background: var(--brand-soft);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.02em; line-height: 1.28; }
+  .lead { margin: 0 0 16px; color: var(--sub); font-size: 14.5px; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    border: 1px solid transparent; cursor: pointer; text-decoration: none !important;
+  }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-outline { background: #fff; color: var(--brand); border-color: #cbd5e1; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
+  }
+  @media (max-width: 680px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+  }
+  .stat-label { font-size: 12px; color: var(--quiet); margin-bottom: 4px; }
+  .stat-val { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px 20px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.015em; }
+  .card .sub { margin: 0 0 14px; font-size: 13px; color: var(--quiet); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 12px; color: var(--quiet); font-weight: 700; background: #fafbfc; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.rank { width: 42px; font-weight: 800; color: var(--sub); text-align: center; }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 6px;
+    background: var(--fill); color: var(--sub); margin-left: 4px; font-weight: 600;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  .comp-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px;
+    background: #fff; color: var(--text); text-decoration: none !important;
+    transition: border-color .15s, background .15s;
+  }
+  .comp-link:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .comp-name { font-weight: 700; font-size: 14.5px; }
+  .comp-meta { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+  .comp-ret { font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+  .faq details:first-of-type { border-top: none; padding-top: 4px; }
+  .faq summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; }
+  .faq p { margin: 8px 0 0; font-size: 13.5px; color: var(--sub); }
+  .notice {
+    background: #fafbfc; border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; font-size: 12.5px; color: var(--quiet); line-height: 1.6;
+  }
+  .footer {
+    margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--quiet); line-height: 1.65;
+  }
+  .footer-links { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; font-weight: 600; }
+  .footer-links a { color: var(--sub); }
+  .checklist li { margin-bottom: 8px; font-size: 13.5px; color: var(--sub); }
+  .placeholder {
+    display: inline-block; background: #fff7ed; border: 1px dashed #fdba74; color: #c2410c;
+    padding: 1px 6px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">보험사·증권사 <span>연금 펀드 순위</span></a>
+    <nav class="nav">
+      <a href="/">보험사 펀드연금</a>
+      <a href="/irp/">증권사 퇴직연금</a>
+      <a href="/companies/" class="">금융사별 순위</a>
+      <a href="/methodology/" class="active">데이터 기준·안내</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="crumb"><a href="/">홈</a> › 데이터 기준 · 이용 안내</div>
+  <section class="hero">
+    <span class="badge">투명한 데이터 기준 · 소비자 보호 안내</span>
+    <h1>데이터 출처 · 계산 기준 및 이용 안내</h1>
+    <p class="lead">보험사·증권사 연금 펀드 수익률 순위 서비스는 공식 공개 공시자료를 가공해 소비자가 쉽게 비교하도록 돕는 정보 도구입니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>1. 원천 데이터 출처 및 기준일</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>구분</th><th>공식 출처</th><th>공시 기준일</th><th>건수</th></tr></thead>
+        <tbody>
+          <tr><td><strong>생명보험사 펀드연금</strong></td><td><a href="https://pub.insure.or.kr/" target="_blank" rel="noopener">생명보험협회 공시실</a></td><td>2026-12-24</td><td>20개사 · 1,814개</td></tr>
+          <tr><td><strong>증권사 퇴직연금(DC·IRP)</strong></td><td><a href="https://www.fss.or.kr/fss/lifeplan/insecGoods/list.do?menuNo=201246" target="_blank" rel="noopener">금융감독원 통합연금포털</a></td><td>2026-12</td><td>14개사 · 4,769개</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. 수익률 표기 및 데이터 정제 원칙</h2>
+    <ul class="checklist">
+      <li><strong>보험사(누적·기간별) vs 증권사(연평균)</strong>: 두 공시 기준이 다르므로 한 순위표에 섞지 않고 탭과 페이지를 분리해 비교합니다.</li>
+      <li><strong>결측치 왜곡 방지</strong>: 경과 기간이 짧은 신설 펀드의 <code>0.00%</code> 미산출 값은 임의로 계산하거나 0%로 두지 않고 <code>-</code>로 표기합니다.</li>
+      <li><strong>직접 입력 금지</strong>: 회원 순위의 신뢰도를 위해 수익률을 직접 입력받지 않고 공시 데이터만 자동 매칭합니다.</li>
+      <li><strong>분산투자 가중평균</strong>: 여러 펀드를 선택한 경우 입력한 비중(%) 합계 기준 가중평균 공시 수익률을 참고치로 산출합니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>3. 금융소비자보호법(금소법) 안내 및 심의 표기</h2>
+    <p class="sub">상담 신청이 연결된 페이지는 법령상 업무광고 기준을 따르며, 아래 공식 확인 정보를 유지해야 합니다.</p>
+    <ul class="checklist">
+      <li><strong>운영 사업자</strong>: 심원에셋매니지먼트 (사업자등록번호 527-15-01906 · 대표 심재환)</li>
+      <li><strong>소속 GA / 협회 등록번호</strong>: <span class="placeholder">소속 GA 명칭·등록번호 입력 예정</span></li>
+      <li><strong>준법감시인 심의필 / 유효기간</strong>: <span class="placeholder">사전 심의 후 심의번호·기간 표기</span></li>
+      <li><strong>계약 전 필수 확인</strong>: 금융상품 계약 체결 전 상품설명서 및 약관을 반드시 읽어보시기 바랍니다.</li>
+      <li><strong>원금 손실 가능성</strong>: 투자형 연금 및 퇴직연금 펀드는 운용 실적에 따라 원금 손실이 발생할 수 있으며, 과거 수익률이 미래 수익을 보장하지 않습니다.</li>
+      <li><strong>개인정보 이용 제한</strong>: 상담 신청 시 수집된 정보는 자사 상담 안내 목적으로만 사용하며, 제3자에게 유상 판매하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>공시 수익률과 내 계좌 수익률은 왜 다른가요?</summary><p>공시 수익률은 펀드 자체 기준가의 기간 변동률입니다. 실제 계약 적립금은 가입 시점, 납입 방식, 사업비·위험보험료, 펀드 변경 이력에 따라 다르게 계산됩니다.</p></details>
+<details><summary>수익률 순위는 보험사 전체를 평가하는 점수인가요?</summary><p>아닙니다. 특정 시점 기준 공시된 개별 펀드 수익률을 내림차순으로 정렬한 참고 자료이며, 보험사나 증권사의 건전성·서비스 평가가 아닙니다.</p></details>
+<details><summary>신설 펀드의 수익률이 비어 있는(-) 이유는 무엇인가요?</summary><p>운용 기간이 짧아 해당 기간 데이터가 없는 경우 가짜 0.00%로 왜곡하지 않고 미표기(-)로 처리합니다.</p></details>
+<details><summary>카카오 로그인 시 어떤 정보가 저장되나요?</summary><p>닉네임(마스킹 표시)과 선택한 펀드 공시 비교 정보만 저장되며, 개인 계좌 수익률을 임의로 직접 입력받는 기능은 운영하지 않습니다.</p></details>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="/">보험사 펀드연금 전체 순위</a>
+      <a href="/irp/">증권사 퇴직연금 전체 순위</a>
+      <a href="/companies/">34개 금융사별 순위</a>
+      <a href="/methodology/">데이터 기준 · 이용 안내</a>
+    </div>
+    <div>운영: 심원에셋매니지먼트 · 사업자등록번호 527-15-01906 · 대표 심재환</div>
+    <div>주소: 서울특별시 강남구 테헤란로52길 6, 511·512호</div>
+    <div>본 페이지는 공개 공시자료를 비교하기 쉽게 정리한 참고 정보이며, 특정 금융사·상품의 가입 권유나 수익 보장을 의미하지 않습니다. 투자 실적에 따라 원금 손실이 발생할 수 있습니다.</div>
+  </footer>
+</main>
+</body>
+</html>

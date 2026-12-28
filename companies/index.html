@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>34개 금융사별 연금 펀드 수익률 순위 (보험사 20 · 증권사 14)</title>
+<meta name="description" content="생명보험협회(20개사 1,814개)와 금융감독원 통합연금포털(14개사 4,769개) 공시 기준 금융사별 연금 펀드 수익률 TOP 10 디렉터리.">
+<link rel="canonical" href="https://va-ranking.vercel.app/companies/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://va-ranking.vercel.app/companies/">
+<meta property="og:title" content="34개 금융사별 연금 펀드 수익률 순위 (보험사 20 · 증권사 14)">
+<meta property="og:description" content="생명보험협회(20개사 1,814개)와 금융감독원 통합연금포털(14개사 4,769개) 공시 기준 금융사별 연금 펀드 수익률 TOP 10 디렉터리.">
+<meta property="og:image" content="https://va-ranking.vercel.app/og-image.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="34개 금융사별 연금 펀드 수익률 순위 (보험사 20 · 증권사 14)">
+<meta name="twitter:description" content="생명보험협회(20개사 1,814개)와 금융감독원 통합연금포털(14개사 4,769개) 공시 기준 금융사별 연금 펀드 수익률 TOP 10 디렉터리.">
+<meta name="twitter:image" content="https://va-ranking.vercel.app/og-image.png?v=4">
+<meta name="theme-color" content="#254F99">
+<link rel="icon" href="/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "34개 금융사별 연금 펀드 수익률 비교", "url": "https://va-ranking.vercel.app/companies/", "description": "20개 생명보험사 및 14개 증권사 퇴직연금 공시 수익률 TOP 10 모음"}</script>
+<style>
+  :root {
+    --ground: #F5F7FA;
+    --card: #FFFFFF;
+    --fill: #F2F4F7;
+    --line: #E5E8EB;
+    --text: #111214;
+    --sub: #4E5968;
+    --quiet: #6B7684;
+    --brand: #254F99;
+    --brand-soft: #EEF3FB;
+    --up: #D93025;
+    --down: #1769E0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--ground);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px 48px; }
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .topbar-inner {
+    max-width: 960px; margin: 0 auto; padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { font-weight: 800; font-size: 15px; color: var(--text); }
+  .brand span { color: var(--brand); }
+  .nav { display: flex; gap: 14px; font-size: 13px; font-weight: 600; flex-wrap: wrap; }
+  .nav a { color: var(--sub); }
+  .nav a.active { color: var(--brand); }
+  .crumb { font-size: 12.5px; color: var(--quiet); margin: 18px 0 8px; }
+  .crumb a { color: var(--quiet); }
+  .hero {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 22px; margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: var(--brand); background: var(--brand-soft);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.02em; line-height: 1.28; }
+  .lead { margin: 0 0 16px; color: var(--sub); font-size: 14.5px; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    border: 1px solid transparent; cursor: pointer; text-decoration: none !important;
+  }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-outline { background: #fff; color: var(--brand); border-color: #cbd5e1; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
+  }
+  @media (max-width: 680px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+  }
+  .stat-label { font-size: 12px; color: var(--quiet); margin-bottom: 4px; }
+  .stat-val { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px 20px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.015em; }
+  .card .sub { margin: 0 0 14px; font-size: 13px; color: var(--quiet); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { font-size: 12px; color: var(--quiet); font-weight: 700; background: #fafbfc; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.rank { width: 42px; font-weight: 800; color: var(--sub); text-align: center; }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 6px;
+    background: var(--fill); color: var(--sub); margin-left: 4px; font-weight: 600;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  .comp-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px;
+    background: #fff; color: var(--text); text-decoration: none !important;
+    transition: border-color .15s, background .15s;
+  }
+  .comp-link:hover { border-color: var(--brand); background: var(--brand-soft); }
+  .comp-name { font-weight: 700; font-size: 14.5px; }
+  .comp-meta { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+  .comp-ret { font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+  .faq details:first-of-type { border-top: none; padding-top: 4px; }
+  .faq summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; }
+  .faq p { margin: 8px 0 0; font-size: 13.5px; color: var(--sub); }
+  .notice {
+    background: #fafbfc; border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px; font-size: 12.5px; color: var(--quiet); line-height: 1.6;
+  }
+  .footer {
+    margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--quiet); line-height: 1.65;
+  }
+  .footer-links { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; font-weight: 600; }
+  .footer-links a { color: var(--sub); }
+  .checklist li { margin-bottom: 8px; font-size: 13.5px; color: var(--sub); }
+  .placeholder {
+    display: inline-block; background: #fff7ed; border: 1px dashed #fdba74; color: #c2410c;
+    padding: 1px 6px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">보험사·증권사 <span>연금 펀드 순위</span></a>
+    <nav class="nav">
+      <a href="/">보험사 펀드연금</a>
+      <a href="/irp/">증권사 퇴직연금</a>
+      <a href="/companies/" class="active">금융사별 순위</a>
+      <a href="/methodology/" class="">데이터 기준·안내</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+  <div class="crumb"><a href="/">홈</a> › 금융사별 순위</div>
+  <section class="hero">
+    <span class="badge">20개 보험사 · 14개 증권사 · 총 6,583개</span>
+    <h1>금융사별 연금 펀드 수익률 비교</h1>
+    <p class="lead">생명보험협회 공시실(2026-12-24) 20개 보험사와 금융감독원 통합연금포털(2026-12) 14개 증권사의 TOP 10 순위를 한눈에 찾아볼 수 있습니다.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/">보험사 전체 1,814개 검색 →</a>
+      <a class="btn btn-outline" href="/irp/">증권사 전체 4,769개 검색</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>생명보험사 펀드연금 (20개사)</h2>
+    <p class="sub">생명보험협회 공시실 2026-12-24 기준 · 누적 수익률 최고·평균 요약</p>
+    <div class="grid"><a class='comp-link' href='/companies/abl-life/'><div><div class='comp-name'>ABL생명</div><div class='comp-meta'>73개 펀드 · 평균 +96.2%</div></div><div class='comp-ret up'>최고 +440.0%</div></a>
+<a class='comp-link' href='/companies/aia-life/'><div><div class='comp-name'>AIA생명</div><div class='comp-meta'>64개 펀드 · 평균 +100.2%</div></div><div class='comp-ret up'>최고 +535.1%</div></a>
+<a class='comp-link' href='/companies/cardif-life/'><div><div class='comp-name'>BNP파리바카디프생명</div><div class='comp-meta'>307개 펀드 · 평균 +46.7%</div></div><div class='comp-ret up'>최고 +666.7%</div></a>
+<a class='comp-link' href='/companies/db-life/'><div><div class='comp-name'>DB생명</div><div class='comp-meta'>33개 펀드 · 평균 +126.6%</div></div><div class='comp-ret up'>최고 +285.9%</div></a>
+<a class='comp-link' href='/companies/ibk-pension/'><div><div class='comp-name'>IBK연금보험</div><div class='comp-meta'>18개 펀드 · 평균 +93.3%</div></div><div class='comp-ret up'>최고 +330.5%</div></a>
+<a class='comp-link' href='/companies/kb-life/'><div><div class='comp-name'>KB라이프생명</div><div class='comp-meta'>235개 펀드 · 평균 +49.3%</div></div><div class='comp-ret up'>최고 +603.5%</div></a>
+<a class='comp-link' href='/companies/kdb-life/'><div><div class='comp-name'>KDB생명</div><div class='comp-meta'>30개 펀드 · 평균 +162.1%</div></div><div class='comp-ret up'>최고 +481.6%</div></a>
+<a class='comp-link' href='/companies/im-life/'><div><div class='comp-name'>iM라이프</div><div class='comp-meta'>22개 펀드 · 평균 +86.0%</div></div><div class='comp-ret up'>최고 +298.0%</div></a>
+<a class='comp-link' href='/companies/kyobo-life/'><div><div class='comp-name'>교보생명</div><div class='comp-meta'>76개 펀드 · 평균 +115.5%</div></div><div class='comp-ret up'>최고 +371.4%</div></a>
+<a class='comp-link' href='/companies/tongyang-life/'><div><div class='comp-name'>동양생명</div><div class='comp-meta'>46개 펀드 · 평균 +132.3%</div></div><div class='comp-ret up'>최고 +368.4%</div></a>
+<a class='comp-link' href='/companies/lina-life/'><div><div class='comp-name'>라이나생명</div><div class='comp-meta'>21개 펀드 · 평균 +125.1%</div></div><div class='comp-ret up'>최고 +588.8%</div></a>
+<a class='comp-link' href='/companies/metlife/'><div><div class='comp-name'>메트라이프생명</div><div class='comp-meta'>72개 펀드 · 평균 +167.8%</div></div><div class='comp-ret up'>최고 +835.4%</div></a>
+<a class='comp-link' href='/companies/miraeasset-life/'><div><div class='comp-name'>미래에셋생명</div><div class='comp-meta'>195개 펀드 · 평균 +123.6%</div></div><div class='comp-ret up'>최고 +536.5%</div></a>
+<a class='comp-link' href='/companies/samsung-life/'><div><div class='comp-name'>삼성생명</div><div class='comp-meta'>107개 펀드 · 평균 +132.1%</div></div><div class='comp-ret up'>최고 +354.6%</div></a>
+<a class='comp-link' href='/companies/shinhan-life/'><div><div class='comp-name'>신한라이프생명</div><div class='comp-meta'>126개 펀드 · 평균 +116.6%</div></div><div class='comp-ret up'>최고 +652.0%</div></a>
+<a class='comp-link' href='/companies/chubb-life/'><div><div class='comp-name'>처브라이프생명</div><div class='comp-meta'>27개 펀드 · 평균 +125.1%</div></div><div class='comp-ret up'>최고 +378.2%</div></a>
+<a class='comp-link' href='/companies/fubon-hyundai-life/'><div><div class='comp-name'>푸본현대생명</div><div class='comp-meta'>7개 펀드 · 평균 +139.0%</div></div><div class='comp-ret up'>최고 +289.9%</div></a>
+<a class='comp-link' href='/companies/hana-life/'><div><div class='comp-name'>하나생명</div><div class='comp-meta'>185개 펀드 · 평균 +54.8%</div></div><div class='comp-ret up'>최고 +591.4%</div></a>
+<a class='comp-link' href='/companies/hanwha-life/'><div><div class='comp-name'>한화생명</div><div class='comp-meta'>94개 펀드 · 평균 +105.7%</div></div><div class='comp-ret up'>최고 +427.9%</div></a>
+<a class='comp-link' href='/companies/heungkuk-life/'><div><div class='comp-name'>흥국생명</div><div class='comp-meta'>76개 펀드 · 평균 +120.3%</div></div><div class='comp-ret up'>최고 +414.8%</div></a></div>
+  </section>
+
+  <section class="card">
+    <h2>증권사 퇴직연금 DC·IRP (14개사)</h2>
+    <p class="sub">금융감독원 통합연금포털 2026-12 공시 기준 · 5년 연평균 최고 요약</p>
+    <div class="grid"><a class='comp-link' href='/companies/kb-sec/'><div><div class='comp-name'>KB증권</div><div class='comp-meta'>926개 · ETF 19개</div></div><div class='comp-ret up'>5년 +22.6%</div></a>
+<a class='comp-link' href='/companies/nh-sec/'><div><div class='comp-name'>NH투자증권</div><div class='comp-meta'>2,553개 · ETF 1,009개</div></div><div class='comp-ret up'>5년 +58.7%</div></a>
+<a class='comp-link' href='/companies/daishin-sec/'><div><div class='comp-name'>대신증권</div><div class='comp-meta'>1,850개 · ETF 908개</div></div><div class='comp-ret up'>5년 +58.7%</div></a>
+<a class='comp-link' href='/companies/miraeasset-sec/'><div><div class='comp-name'>미래에셋증권</div><div class='comp-meta'>2,200개 · ETF 1,043개</div></div><div class='comp-ret up'>5년 +34.4%</div></a>
+<a class='comp-link' href='/companies/samsung-sec/'><div><div class='comp-name'>삼성증권</div><div class='comp-meta'>2,012개 · ETF 1,015개</div></div><div class='comp-ret up'>5년 +58.7%</div></a>
+<a class='comp-link' href='/companies/shinyoung-sec/'><div><div class='comp-name'>신영증권</div><div class='comp-meta'>1,317개 · ETF 1,045개</div></div><div class='comp-ret up'>5년 +34.4%</div></a>
+<a class='comp-link' href='/companies/shinhan-sec/'><div><div class='comp-name'>신한투자증권</div><div class='comp-meta'>2,551개 · ETF 1,045개</div></div><div class='comp-ret up'>5년 +34.4%</div></a>
+<a class='comp-link' href='/companies/im-sec/'><div><div class='comp-name'>아이엠증권</div><div class='comp-meta'>272개 · ETF 0개</div></div><div class='comp-ret up'>5년 +19.2%</div></a>
+<a class='comp-link' href='/companies/woori-sec/'><div><div class='comp-name'>우리투자증권</div><div class='comp-meta'>541개 · ETF 9개</div></div><div class='comp-ret up'>5년 +22.7%</div></a>
+<a class='comp-link' href='/companies/yuanta-sec/'><div><div class='comp-name'>유안타증권</div><div class='comp-meta'>1,542개 · ETF 1,042개</div></div><div class='comp-ret up'>5년 +58.7%</div></a>
+<a class='comp-link' href='/companies/hana-sec/'><div><div class='comp-name'>하나증권</div><div class='comp-meta'>129개 · ETF 20개</div></div><div class='comp-ret up'>5년 +34.4%</div></a>
+<a class='comp-link' href='/companies/korea-inv-sec/'><div><div class='comp-name'>한국투자증권</div><div class='comp-meta'>2,535개 · ETF 1,041개</div></div><div class='comp-ret up'>5년 +34.4%</div></a>
+<a class='comp-link' href='/companies/hanwha-sec/'><div><div class='comp-name'>한화투자증권</div><div class='comp-meta'>18개 · ETF 0개</div></div><div class='comp-ret up'>5년 +15.1%</div></a>
+<a class='comp-link' href='/companies/hyundai-motor-sec/'><div><div class='comp-name'>현대차증권</div><div class='comp-meta'>1,349개 · ETF 0개</div></div><div class='comp-ret up'>5년 +22.6%</div></a></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="/">보험사 펀드연금 전체 순위</a>
+      <a href="/irp/">증권사 퇴직연금 전체 순위</a>
+      <a href="/companies/">34개 금융사별 순위</a>
+      <a href="/methodology/">데이터 기준 · 이용 안내</a>
+    </div>
+    <div>운영: 심원에셋매니지먼트 · 사업자등록번호 527-15-01906 · 대표 심재환</div>
+    <div>주소: 서울특별시 강남구 테헤란로52길 6, 511·512호</div>
+    <div>본 페이지는 공개 공시자료를 비교하기 쉽게 정리한 참고 정보이며, 특정 금융사·상품의 가입 권유나 수익 보장을 의미하지 않습니다. 투자 실적에 따라 원금 손실이 발생할 수 있습니다.</div>
+  </footer>
+</main>
+</body>
+</html>
