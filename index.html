@@ -1257,6 +1257,36 @@
     margin: 10px 0 0;
     line-height: 1.5;
   }
+  .svc-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 auto 12px;
+    padding: 4px;
+    max-width: 340px;
+    background: var(--fill);
+    border-radius: 12px;
+  }
+  .svc-tab {
+    flex: 1;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sub);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .svc-tab.active {
+    background: var(--card);
+    color: #254F99;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  }
 </style>
 </head>
 <body>
@@ -1269,6 +1299,10 @@
         카카오로 3초 시작하기
       </button>
     </div>
+    <nav class="svc-tabs" aria-label="연금 상품 구분">
+      <a class="svc-tab active" href="/">보험사 펀드연금</a>
+      <a class="svc-tab" href="/irp/">증권사 퇴직연금</a>
+    </nav>
     <div class="breadcrumb">생명보험협회 공시실 &gt; 전 보험사 펀드연금 수익률 순위</div>
     <h1 class="hero-title">전 보험사 펀드연금 수익률 순위</h1>
     <p class="hero-sub">20개 생명보험사 · 1,814개 펀드 (2026.12.24 공시 기준)</p>
