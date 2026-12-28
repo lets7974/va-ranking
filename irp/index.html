@@ -14,7 +14,6 @@
 <meta name="twitter:title" content="보험사·증권사 내 연금 펀드 수익률 순위">
 <meta name="twitter:description" content="20개 보험사 · 14개 증권사 총 6,583개 비교 · 내 연금은 상위 몇 %? 3초 안에 확인하기">
 <meta name="twitter:image" content="https://va-ranking.vercel.app/og-image.png?v=4">
-<meta name="view-transition" content="same-origin">
 <link rel="prefetch" href="/">
 <link rel="prefetch" href="/data.js" as="script">
 <link rel="manifest" href="/manifest.json">
@@ -69,7 +68,7 @@
     color: var(--text);
     font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
@@ -415,8 +414,6 @@
     background: #FEE500; color: #191919; font-size: 15px; font-weight: 800;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   }
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 140ms; }
 </style>
 </head>
 <body>
