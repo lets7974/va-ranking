@@ -1834,9 +1834,8 @@
     return "연금 1:1 상담 신청";
   }
 
-  function isDirectContactConsult(ctx) {
-    if (!ctx) return false;
-    return ctx.startsWith("내 펀드 비교:") || ctx.startsWith("분산 포트폴리오:") || ctx.startsWith("펀드명 미상") || ctx.startsWith("비교 펀드:");
+  function isDirectContactConsult() {
+    return true;
   }
 
   function openConsult(contextText) {
