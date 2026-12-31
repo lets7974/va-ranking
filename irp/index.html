@@ -432,7 +432,7 @@
     <h1 class="hero-title">증권사 퇴직연금 펀드 수익률 순위</h1>
     <p class="hero-sub">13개 증권사 · 2,597개 펀드 (AUM 20억 이상 · 2026년 12월 공시)</p>
     <div class="hero-cta-row">
-      <button class="cta-btn primary" type="button" id="openMyFundBtn">내 퇴직연금 확인하기 →</button>
+      <button class="cta-btn primary" type="button" id="openMyFundBtn">내 펀드 확인하기 →</button>
       <button class="cta-btn outline" type="button" data-open-consult="상단 메인 버튼">카톡 공시 알림 →</button>
     </div>
 
@@ -908,7 +908,7 @@
   function openKakaoGate() {
     el("modalContent").innerHTML = `
       <div class="modal-head">
-        <h2 class="modal-title">내 퇴직연금 상위 몇 %일까?</h2>
+        <h2 class="modal-title">내 펀드 상위 몇 %일까?</h2>
         <button class="modal-close" type="button" id="mClose">✕</button>
       </div>
       <p style="font-size:14px;color:var(--sub);line-height:1.6;margin:0 0 18px;">
@@ -965,7 +965,7 @@
 
     el("modalContent").innerHTML = `
       <div class="modal-head">
-        <h2 class="modal-title">내 퇴직연금 순위 확인</h2>
+        <h2 class="modal-title">내 펀드 순위 확인</h2>
         <button class="modal-close" type="button" id="mClose">✕</button>
       </div>
       <div class="cf-field">
@@ -1039,7 +1039,7 @@
         const f = FUNDS.find(x => x.id === a.id);
         return (f ? f.name : "") + " " + a.w + "%";
       }).join(", ");
-      openConsult(`내 퇴직연금 비교: ${mf.broker} · ${names}`);
+      openConsult(`내 펀드 비교: ${mf.broker} · ${names}`);
     };
   }
 
@@ -1086,7 +1086,7 @@
   function renderConsult() {
     el("modalContent").innerHTML = `
       <div class="modal-head">
-        <h2 class="modal-title">${cf.ctx.startsWith("내 퇴직연금") ? "상위 10% 펀드 비교 안내" : "퇴직연금 펀드 안내 신청"}</h2>
+        <h2 class="modal-title">${cf.ctx.startsWith("내 펀드") ? "상위 10% 펀드 비교 안내" : "퇴직연금 펀드 안내 신청"}</h2>
         <button class="modal-close" type="button" id="mClose">✕</button>
       </div>
       <div class="cf-ctx">${esc(cf.ctx)}</div>
