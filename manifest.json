@@ -1,7 +1,7 @@
 {
-  "name": "전 보험사 펀드연금 수익률 순위",
-  "short_name": "펀드연금 순위",
-  "description": "20개 생명보험사 1,814개 펀드 공시 기준 · 내 펀드연금 수익률 확인",
+  "name": "보험사 연금펀드 수익률 순위",
+  "short_name": "연금펀드 순위",
+  "description": "20개 생명보험사 1,078개 펀드 공시 기준 (AUM 20억 이상) · 내 연금펀드 수익률 확인",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
