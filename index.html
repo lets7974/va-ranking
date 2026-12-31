@@ -1315,7 +1315,7 @@
     <p class="hero-sub" style="font-size:clamp(10.5px, 2.95vw, 13px);white-space:nowrap;letter-spacing:-0.02em;">20개 생명보험사 · 1,078개 펀드 (AUM 20억 이상 · 2026.12.24 공시)</p>
     <div class="hero-cta-row">
       <button class="cta-btn myfund-hero-btn" type="button" id="openMyFundBtn">내 연금펀드 확인하기 →</button>
-      <button class="cta-btn hero-outline" type="button" data-open-consult="상단 메인 버튼">연금 상담 신청 →</button>
+      <button class="cta-btn hero-outline" type="button" data-open-consult="상단 메인 버튼">펀드 안내 신청 →</button>
     </div>
 
     <div class="search-box">
@@ -1418,7 +1418,7 @@
       <h3>내 연금, 이 수익률에 맞춰 점검해 드립니다</h3>
       <p>가입하신 연금의 현재 편입 펀드와 장기 수익률을 1:1로 비교해 드립니다.</p>
     </div>
-    <button class="cta-btn" type="button" data-open-consult="하단 상담 카드">연금 상담 신청 →</button>
+    <button class="cta-btn" type="button" data-open-consult="하단 상담 카드">펀드 안내 신청 →</button>
   </section>
 
   <footer class="notice-box">
@@ -1800,7 +1800,7 @@
         <tr><td>기타비용 / 재간접비용</td><td>${it.ef != null ? it.ef.toFixed(4) + "%" : "-"} / ${it.ff != null ? it.ff.toFixed(4) + "%" : "-"}</td></tr>
       </table>
       <div class="modal-cta-row">
-        <button class="cta-btn" type="button" id="detailConsultBtn">이 펀드로 연금 상담 신청 →</button>
+        <button class="cta-btn" type="button" id="detailConsultBtn">이 펀드로 펀드 안내 신청 →</button>
       </div>
     `;
     el("modalBg").classList.add("open");
@@ -1841,7 +1841,7 @@
         </table>
       </div>
       <div class="modal-cta-row">
-        <button class="cta-btn" type="button" id="cmpConsultBtn">비교한 펀드로 연금 상담 신청 →</button>
+        <button class="cta-btn" type="button" id="cmpConsultBtn">비교한 펀드로 펀드 안내 신청 →</button>
       </div>
     `;
     el("modalBg").classList.add("open");
@@ -1876,11 +1876,11 @@
   }
 
   function getConsultTitle(ctx) {
-    if (!ctx) return "연금 1:1 상담 신청";
-    if (ctx.startsWith("내 펀드 비교:") || ctx.startsWith("분산 포트폴리오:")) return "상위 10% 펀드 비교 상담";
+    if (!ctx) return "연금 펀드 안내 신청";
+    if (ctx.startsWith("내 펀드 비교:") || ctx.startsWith("분산 포트폴리오:")) return "상위 10% 펀드 비교 안내";
     if (ctx.startsWith("펀드명 미상")) return "내 펀드 찾기·점검 상담";
-    if (ctx.startsWith("비교 펀드:")) return "선택 펀드 비교 상담";
-    return "연금 1:1 상담 신청";
+    if (ctx.startsWith("비교 펀드:")) return "선택 펀드 비교 안내";
+    return "연금 펀드 안내 신청";
   }
 
   function isDirectContactConsult() {
@@ -1985,7 +1985,7 @@
         <div class="cf-err" id="cfErr"></div>
         <div class="cf-btn-row">
           ${backBtnHtml}
-          <button type="button" class="cta-btn" id="cfSubmitBtn">${cfState.sending ? "접수 중..." : "상담 신청 →"}</button>
+          <button type="button" class="cta-btn" id="cfSubmitBtn">${cfState.sending ? "접수 중..." : "펀드 안내 신청 →"}</button>
         </div>
       `;
       el("modalCloseBtn").onclick = closeModal;
@@ -2002,7 +2002,7 @@
     el("modalBody").innerHTML = `
       <div class="cf-done">
         <div class="cf-done-icon">✓</div>
-        <h3>상담 신청이 접수되었습니다</h3>
+        <h3>펀드 안내 신청이 접수되었습니다</h3>
         <p>남겨주신 내용(${escapeHtml(cfState.contact)})으로 확인 후<br>순차적으로 연락드리겠습니다.</p>
         <button type="button" class="cta-btn" id="cfDoneCloseBtn" style="min-height:46px;padding:0 28px;border:none;">순위로 돌아가기</button>
       </div>
@@ -2051,7 +2051,7 @@
       renderConsult();
     } catch (e) {
       cfState.sending = false;
-      el("cfSubmitBtn").textContent = "상담 신청 →";
+      el("cfSubmitBtn").textContent = "펀드 안내 신청 →";
       errEl.textContent = "전송 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.";
     }
   }
@@ -2369,7 +2369,7 @@
           </div>` : ""}
           <p class="mf-disclaimer">※ 대부분 고객분들이 가입하신 펀드 이름을 모르십니다. 보험사 앱 화면 캡처 한 장만 보내 주시면, 내 펀드가 전체 1,078개(AUM 20억 이상) 중 상위 몇 %인지 직접 찾아 비교해 드립니다.</p>
           <div class="mf-actions">
-            <button type="button" class="cta-btn" id="mfUnknownConsultBtn" style="border:none;border-radius:12px;min-height:46px;justify-content:center;">내 펀드 찾아달라고 상담 신청 →</button>
+            <button type="button" class="cta-btn" id="mfUnknownConsultBtn" style="border:none;border-radius:12px;min-height:46px;justify-content:center;">내 펀드 찾아달라고 안내 신청 →</button>
             <button type="button" class="cta-btn secondary" id="mfBackSelectBtn" style="border-radius:12px;min-height:44px;justify-content:center;">← 펀드명 직접 선택하기</button>
           </div>
         </div>
@@ -2429,7 +2429,7 @@
           <div class="mf-actions">
             ${saveBtn}
             ${stats ? `<button type="button" class="kakao-btn" id="mfShareBtn" style="width:100%;min-height:44px;justify-content:center;border-radius:12px;">${kakaoIconSvg()}친구·가족도 놓치지 않게 알려 주기</button>` : ""}
-            <button type="button" class="cta-btn secondary" id="mfConsultBtn" style="border-radius:12px;min-height:44px;justify-content:center;">상위 10% 펀드와 비교 상담 신청 →</button>
+            <button type="button" class="cta-btn secondary" id="mfConsultBtn" style="border-radius:12px;min-height:44px;justify-content:center;">상위 10% 펀드와 비교 안내 신청 →</button>
           </div>
         </div>
       `;

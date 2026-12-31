@@ -433,7 +433,7 @@
     <p class="hero-sub">13개 증권사 · 2,597개 펀드 (AUM 20억 이상 · 2026년 12월 공시)</p>
     <div class="hero-cta-row">
       <button class="cta-btn primary" type="button" id="openMyFundBtn">내 퇴직연금 확인하기 →</button>
-      <button class="cta-btn outline" type="button" data-open-consult="상단 메인 버튼">연금 상담 신청 →</button>
+      <button class="cta-btn outline" type="button" data-open-consult="상단 메인 버튼">펀드 안내 신청 →</button>
     </div>
 
     <div class="search-box">
@@ -489,7 +489,7 @@
       <h3>내 퇴직연금(DC·IRP), 이 수익률에 맞춰 점검해 드립니다</h3>
       <p>보유 중인 증권사 펀드·ETF와 1·5·10년 장기 성과를 1:1로 비교해 드립니다.</p>
     </div>
-    <button class="cta-btn" type="button" data-open-consult="하단 CTA 카드">연금 상담 신청 →</button>
+    <button class="cta-btn" type="button" data-open-consult="하단 CTA 카드">펀드 안내 신청 →</button>
   </section>
 
   <footer class="footer">
@@ -847,7 +847,7 @@
       <div style="font-size:12.5px;font-weight:800;margin-top:14px;">취급 증권사 (${sellers.length}곳)</div>
       <div class="seller-chips">${sellers.map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
       <div class="modal-cta-row">
-        <button class="cta-btn primary" type="button" id="dtConsultBtn">이 펀드로 상담 신청 →</button>
+        <button class="cta-btn primary" type="button" id="dtConsultBtn">이 펀드로 펀드 안내 신청 →</button>
       </div>
     `;
     el("mClose").onclick = closeModal;
@@ -1060,7 +1060,7 @@
   function renderConsult() {
     el("modalContent").innerHTML = `
       <div class="modal-head">
-        <h2 class="modal-title">${cf.ctx.startsWith("내 퇴직연금") ? "상위 10% 펀드 비교 상담" : "퇴직연금 1:1 상담 신청"}</h2>
+        <h2 class="modal-title">${cf.ctx.startsWith("내 퇴직연금") ? "상위 10% 펀드 비교 안내" : "퇴직연금 펀드 안내 신청"}</h2>
         <button class="modal-close" type="button" id="mClose">✕</button>
       </div>
       <div class="cf-ctx">${esc(cf.ctx)}</div>
@@ -1077,7 +1077,7 @@
       <label class="cf-agree"><input type="checkbox" id="cfAgree" ${cf.agree ? "checked" : ""}><span>상담 안내를 위한 개인정보(성함·연락처) 수집 및 이용에 동의합니다.</span></label>
       <div class="cf-err">${esc(cf.err)}</div>
       <div class="modal-cta-row">
-        <button class="cta-btn primary" type="button" id="cfSubmit" ${cf.sending ? "disabled" : ""}>${cf.sending ? "전송 중..." : "상담 신청하기 →"}</button>
+        <button class="cta-btn primary" type="button" id="cfSubmit" ${cf.sending ? "disabled" : ""}>${cf.sending ? "전송 중..." : "펀드 안내 신청 →"}</button>
       </div>
     `;
     el("mClose").onclick = closeModal;
@@ -1111,7 +1111,7 @@
       el("modalContent").innerHTML = `
         <div class="cf-done">
           <div class="cf-done-icon">✓</div>
-          <h2 class="modal-title">상담 신청이 접수되었습니다</h2>
+          <h2 class="modal-title">펀드 안내 신청이 접수되었습니다</h2>
           <p style="font-size:13.5px;color:var(--sub);line-height:1.55;">입력하신 ${esc(cf.via)}로 확인 후 안내드리겠습니다.</p>
           <div class="modal-cta-row"><button class="cta-btn primary" type="button" id="mClose">확인</button></div>
         </div>
