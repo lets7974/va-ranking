@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>보험사·증권사 내 연금 펀드 수익률 순위</title>
-<meta name="description" content="20개 보험사 · 13개 증권사 총 3,356개 비교 · 내 연금은 상위 몇 %? 3초 안에 확인하기">
+<meta name="description" content="20개 보험사 · 13개 증권사 총 3,675개 비교 · 내 연금은 상위 몇 %? 3초 안에 확인하기">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://va-ranking.vercel.app/irp/">
 <meta property="og:title" content="보험사·증권사 내 연금 펀드 수익률 순위">
-<meta property="og:description" content="20개 보험사 · 13개 증권사 총 3,356개 비교 · 내 연금은 상위 몇 %? 3초 안에 확인하기">
+<meta property="og:description" content="20개 보험사 · 13개 증권사 총 3,675개 비교 · 내 연금은 상위 몇 %? 3초 안에 확인하기">
 <meta property="og:image" content="https://va-ranking.vercel.app/og-image.png?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="보험사·증권사 내 연금 펀드 수익률 순위">
-<meta name="twitter:description" content="20개 보험사 · 13개 증권사 총 3,356개 비교 · 내 연금은 상위 몇 %? 3초 안에 확인하기">
+<meta name="twitter:description" content="20개 보험사 · 13개 증권사 총 3,675개 비교 · 내 연금은 상위 몇 %? 3초 안에 확인하기">
 <meta name="twitter:image" content="https://va-ranking.vercel.app/og-image.png?v=4">
 <link rel="prefetch" href="/">
 <link rel="prefetch" href="/data.js" as="script">
@@ -430,7 +430,7 @@
     </nav>
     <div class="breadcrumb">금융감독원 통합연금포털 &gt; 증권사 퇴직연금 펀드 수익률 순위</div>
     <h1 class="hero-title">증권사 퇴직연금 펀드 수익률 순위</h1>
-    <p class="hero-sub">13개 증권사 · 2,399개 펀드·ETF (순자산 30억 이상 · 2026년 12월 공시)</p>
+    <p class="hero-sub">13개 증권사 · 2,597개 펀드·ETF (순자산 20억 이상 · 2026년 12월 공시)</p>
     <div class="hero-cta-row">
       <button class="cta-btn primary" type="button" id="openMyFundBtn">내 퇴직연금 확인하기 →</button>
       <button class="cta-btn outline" type="button" data-open-consult="상단 메인 버튼">연금 상담 신청 →</button>
@@ -478,7 +478,7 @@
   </div>
 
   <div class="notice-box">
-    <strong>수익률 안내:</strong> 금융감독원 통합연금포털 공식 공시(권역: 금융투자)는 <strong>1·3·5·7·10년 연평균 수익률(%)</strong> 및 <strong>펀드 총보수·비용(%)</strong>을 제공합니다. ETF(1,058개)·적격 TDF(276개) 필터와 <strong>취급 증권사 필터</strong>로 내 계좌에서 실제로 고를 수 있는 상품만 모아 비교할 수 있습니다.
+    <strong>수익률 안내:</strong> 금융감독원 통합연금포털 공식 공시(권역: 금융투자)는 <strong>1·3·5·7·10년 연평균 수익률(%)</strong> 및 <strong>펀드 총보수·비용(%)</strong>을 제공합니다. ETF(1,061개)·적격 TDF(297개) 필터와 <strong>취급 증권사 필터</strong>로 내 계좌에서 실제로 고를 수 있는 상품만 모아 비교할 수 있습니다.
   </div>
 
   <section class="list" id="fundList"></section>
@@ -495,7 +495,7 @@
   <footer class="footer">
     <h4>이용 및 공시 데이터 유의사항</h4>
     <ul>
-      <li>출처: 금융감독원 통합연금포털 퇴직연금 비교공시(원리금비보장상품 현황 · 권역: 금융투자) · 2026년 12월 기준(전체 4,769개 중 순자산 30억 원 이상 2,399개 표시).</li>
+      <li>출처: 금융감독원 통합연금포털 퇴직연금 비교공시(원리금비보장상품 현황 · 권역: 금융투자) · 2026년 12월 기준(전체 4,769개 중 순자산 20억 원 이상 2,597개 표시).</li>
       <li>표시 수익률은 공시된 연평균 수익률이며 과거 수익률은 미래 수익률을 보장하지 않습니다.</li>
       <li>실제 가입 가능한 상품과 보수·수수료 체계는 각 퇴직연금사업자(증권사) 계좌 기준을 확인하세요.</li>
       <li>신설 등으로 해당 경과 기간이 채워지지 않은 기간의 수익률은 ‘-’로 표기했습니다.</li>
@@ -520,7 +520,7 @@
 <script>
 (() => {
   const DATA = window.IRP_DATA || { brokers: [], funds: [] };
-  const MIN_AUM_OK = 30;
+  const MIN_AUM_OK = 20;
   const FUNDS = DATA.funds.filter(f => (f.aum ?? -1) >= MIN_AUM_OK);
   const BROKERS = DATA.brokers;
   const ACTIVE_BROKERS = BROKERS.filter((_, idx) => FUNDS.some(f => f.s.includes(idx)));
