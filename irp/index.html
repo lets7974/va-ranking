@@ -430,7 +430,7 @@
     </nav>
     <div class="breadcrumb">금융감독원 통합연금포털 &gt; 증권사 퇴직연금 펀드 수익률 순위</div>
     <h1 class="hero-title">증권사 퇴직연금 펀드 수익률 순위</h1>
-    <p class="hero-sub">13개 증권사 · 2,597개 펀드·ETF (순자산 20억 이상 · 2026년 12월 공시)</p>
+    <p class="hero-sub">13개 증권사 · 2,597개 펀드·ETF (AUM 20억 이상 · 2026년 12월 공시)</p>
     <div class="hero-cta-row">
       <button class="cta-btn primary" type="button" id="openMyFundBtn">내 퇴직연금 확인하기 →</button>
       <button class="cta-btn outline" type="button" data-open-consult="상단 메인 버튼">연금 상담 신청 →</button>
@@ -495,7 +495,7 @@
   <footer class="footer">
     <h4>이용 및 공시 데이터 유의사항</h4>
     <ul>
-      <li>출처: 금융감독원 통합연금포털 퇴직연금 비교공시(원리금비보장상품 현황 · 권역: 금융투자) · 2026년 12월 기준(전체 4,769개 중 순자산 20억 원 이상 2,597개 표시).</li>
+      <li>출처: 금융감독원 통합연금포털 퇴직연금 비교공시(원리금비보장상품 현황 · 권역: 금융투자) · 2026년 12월 기준(전체 4,769개 중 AUM 20억 원 이상 2,597개 표시).</li>
       <li>표시 수익률은 공시된 연평균 수익률이며 과거 수익률은 미래 수익률을 보장하지 않습니다.</li>
       <li>실제 가입 가능한 상품과 보수·수수료 체계는 각 퇴직연금사업자(증권사) 계좌 기준을 확인하세요.</li>
       <li>신설 등으로 해당 경과 기간이 채워지지 않은 기간의 수익률은 ‘-’로 표기했습니다.</li>
@@ -640,7 +640,7 @@
       const arr = act ? (state.sortDir === "desc" ? " ▼" : " ▲") : "";
       return `<button class="sort-btn ${act ? "active" : ""}" data-sort="${k}">${lbl}${arr}</button>`;
     }).join("");
-    const others = [["aum","순자산순"],["fee","보수 낮은순"],["date","설정일순"],["name","이름순"]];
+    const others = [["aum","AUM순"],["fee","보수 낮은순"],["date","설정일순"],["name","이름순"]];
     el("otherSortGroup").innerHTML = others.map(([k, lbl]) =>
       `<button class="sort-btn ${state.sortKey === k ? "active" : ""}" data-sort="${k}">${lbl}</button>`
     ).join("");
@@ -721,7 +721,7 @@
           <div class="fund-meta">${esc(f.mgr)} · 설정일 ${esc(f.date)} · 취급 증권사 ${f.s.length}곳</div>
           <div class="metrics-row">
             <div class="aum-block">
-              <div class="aum-label">순자산 총액</div>
+              <div class="aum-label">AUM</div>
               <div class="aum-val">${fmtAum(f.aum)}</div>
               <div class="fee-sub">총보수·비용 ${f.fee !== null ? f.fee.toFixed(2) + "%" : "-"}</div>
             </div>
@@ -798,7 +798,7 @@
           <tbody>
             <tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;color:var(--quiet);">유형/위험</td>${picked.map(p => `<td style="text-align:right;padding:8px 6px;">${esc(p.type)} · ${esc(p.risk || "-")}</td>`).join("")}</tr>
             <tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;color:var(--quiet);">총보수·비용</td>${picked.map(p => `<td style="text-align:right;padding:8px 6px;font-weight:700;">${p.fee !== null ? p.fee.toFixed(2) + "%" : "-"}</td>`).join("")}</tr>
-            <tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;color:var(--quiet);">순자산</td>${picked.map(p => `<td style="text-align:right;padding:8px 6px;">${fmtAum(p.aum)}</td>`).join("")}</tr>
+            <tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;color:var(--quiet);">AUM</td>${picked.map(p => `<td style="text-align:right;padding:8px 6px;">${fmtAum(p.aum)}</td>`).join("")}</tr>
             ${cols.map(([k,lbl]) => `<tr style="border-bottom:1px solid var(--line);"><td style="padding:8px 6px;color:var(--quiet);">${lbl} 연평균</td>${picked.map(p => `<td style="text-align:right;padding:8px 6px;font-weight:800;" class="${retCls(p[k])}">${fmtRet(p[k])}</td>`).join("")}</tr>`).join("")}
           </tbody>
         </table>
@@ -831,7 +831,7 @@
         <button class="modal-close" type="button" id="mClose">✕</button>
       </div>
       <div class="detail-meta">
-        <div class="dm-box"><div class="dm-lbl">순자산 총액</div><div class="dm-val">${fmtAum(f.aum)}</div></div>
+        <div class="dm-box"><div class="dm-lbl">AUM</div><div class="dm-val">${fmtAum(f.aum)}</div></div>
         <div class="dm-box"><div class="dm-lbl">펀드 총보수·비용</div><div class="dm-val">${f.fee !== null ? f.fee.toFixed(3) + "%" : "-"}</div></div>
       </div>
       <div style="font-size:13px;font-weight:800;margin-bottom:8px;">기간별 연평균 수익률 (공시 기준)</div>

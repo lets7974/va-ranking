@@ -1312,7 +1312,7 @@
     </nav>
     <div class="breadcrumb">생명보험협회 공시실 &gt; 보험사 펀드연금 수익률 순위</div>
     <h1 class="hero-title">보험사 펀드연금 수익률 순위</h1>
-    <p class="hero-sub">20개 생명보험사 · 1,078개 펀드 (순자산 20억 이상 · 2026.12.24 공시)</p>
+    <p class="hero-sub">20개 생명보험사 · 1,078개 펀드 (AUM 20억 이상 · 2026.12.24 공시)</p>
     <div class="hero-cta-row">
       <button class="cta-btn myfund-hero-btn" type="button" id="openMyFundBtn">내 펀드연금 확인하기 →</button>
       <button class="cta-btn hero-outline" type="button" data-open-consult="상단 메인 버튼">연금 상담 신청 →</button>
@@ -1383,7 +1383,7 @@
         <button class="sort-btn" data-sort="r6">누적</button>
       </div>
       <div class="sort-group" aria-label="기타 정렬">
-        <button class="sort-btn" data-sort="aum">순자산순</button>
+        <button class="sort-btn" data-sort="aum">AUM순</button>
         <button class="sort-btn" data-sort="date">설정일순</button>
         <button class="sort-btn" data-sort="name">이름순</button>
       </div>
@@ -1424,9 +1424,9 @@
   <footer class="notice-box">
     <h3>이용 및 공시 데이터 유의사항</h3>
     <ul>
-      <li>출처: 생명보험협회 공시실(pub.insure.or.kr) 변액보험 펀드현황 · 2026년 12월 24일 기준(전체 1,814개 중 순자산 20억 원 이상 1,078개 표시).</li>
+      <li>출처: 생명보험협회 공시실(pub.insure.or.kr) 변액보험 펀드현황 · 2026년 12월 24일 기준(전체 1,814개 중 AUM 20억 원 이상 1,078개 표시).</li>
       <li>과거 수익률은 미래 수익률을 보장하지 않으며, 사업비·위험보험료 차감 전 펀드 기준가 기준 수익률입니다.</li>
-      <li>달러형 펀드의 기준가격과 순자산액은 달러 기준(억 달러)으로 공시됩니다.</li>
+      <li>달러형 펀드의 기준가격과 AUM은 달러 기준(억 달러)으로 공시됩니다.</li>
       <li>ELS 펀드는 기초지수 조건에 따라 손익이 결정되므로 일반 주식·채권형 펀드와 단순 비교 시 유의가 필요합니다.</li>
       <li>최신 공시 변경 여부 및 실제 가입 상품별 편입 펀드 확인은 생명보험협회 및 각 보험사 공시실에서 확인하세요.</li>
     </ul>
@@ -1668,7 +1668,7 @@
         <div class="fund-right">
           <div class="aum-row">
             <div class="aum-block">
-              <span class="metric-label">순자산(AUM)</span>
+              <span class="metric-label">AUM</span>
               <span class="aum-val">${fmtAum(it.aum)}</span>
             </div>
             <div class="fee-val">보수합계 ${totalFee}<br><span class="metric-label">기준가 ${it.p !== null ? it.p.toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "원" : "-"}</span></div>
@@ -1777,7 +1777,7 @@
       <div class="detail-grid">
         <div class="detail-kv"><div class="k">펀드코드</div><div class="v">${it.c}</div></div>
         <div class="detail-kv"><div class="k">설정일</div><div class="v">${it.d}</div></div>
-        <div class="detail-kv"><div class="k">순자산액(AUM)</div><div class="v">${fmtAum(it.aum)}</div></div>
+        <div class="detail-kv"><div class="k">AUM</div><div class="v">${fmtAum(it.aum)}</div></div>
         <div class="detail-kv"><div class="k">기준가격</div><div class="v">${it.p !== null ? it.p.toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "원" : "-"}</div></div>
         <div class="detail-kv"><div class="k">운용사</div><div class="v">${escapeHtml(it.m || "-")}</div></div>
         <div class="detail-kv"><div class="k">수탁사</div><div class="v">${escapeHtml(it.cs || "-")}</div></div>
@@ -1831,7 +1831,7 @@
           <tbody>
             <tr><td>설정일</td>${picked.map(it => `<td>${it.d}</td>`).join("")}</tr>
             <tr><td>유형</td>${picked.map(it => `<td>${it.pt} · ${it.ct}</td>`).join("")}</tr>
-            <tr><td>순자산액</td>${picked.map(it => `<td>${fmtAum(it.aum)}</td>`).join("")}</tr>
+            <tr><td>AUM</td>${picked.map(it => `<td>${fmtAum(it.aum)}</td>`).join("")}</tr>
             <tr><td>보수합계</td>${picked.map(it => `<td>${it.f && it.f[4] != null ? it.f[4].toFixed(2) + "%" : "-"}</td>`).join("")}</tr>
             ${retRows}
             <tr><td>주식 비중</td>${picked.map(it => `<td>${it.a && it.a[0] != null ? it.a[0].toFixed(1) + "%" : "-"}</td>`).join("")}</tr>
@@ -2367,7 +2367,7 @@
             <div class="mf-cmp-row"><span>보험사 평균</span><div class="mf-cmp-track"><div class="mf-cmp-fill me" style="width:${w(avg)}%"></div></div><strong style="text-align:right;color:var(--brand);">${fmtSignedPct(avg)}</strong></div>
             <div class="mf-cmp-row"><span>최하위 펀드</span><div class="mf-cmp-track"><div class="mf-cmp-fill" style="width:${w(worst.r[6])}%"></div></div><span style="text-align:right;color:var(--sub);">${fmtSignedPct(worst.r[6])}</span></div>
           </div>` : ""}
-          <p class="mf-disclaimer">※ 대부분 고객분들이 가입하신 펀드 이름을 모르십니다. 보험사 앱 화면 캡처 한 장만 보내 주시면, 내 펀드가 전체 1,078개(순자산 20억 이상) 중 상위 몇 %인지 직접 찾아 비교해 드립니다.</p>
+          <p class="mf-disclaimer">※ 대부분 고객분들이 가입하신 펀드 이름을 모르십니다. 보험사 앱 화면 캡처 한 장만 보내 주시면, 내 펀드가 전체 1,078개(AUM 20억 이상) 중 상위 몇 %인지 직접 찾아 비교해 드립니다.</p>
           <div class="mf-actions">
             <button type="button" class="cta-btn" id="mfUnknownConsultBtn" style="border:none;border-radius:12px;min-height:46px;justify-content:center;">내 펀드 찾아달라고 상담 신청 →</button>
             <button type="button" class="cta-btn secondary" id="mfBackSelectBtn" style="border-radius:12px;min-height:44px;justify-content:center;">← 펀드명 직접 선택하기</button>
@@ -2434,7 +2434,7 @@
         </div>
       `;
     } else {
-      resultHtml = `<div class="lb-empty" style="margin-top:12px;">가입하신 보험사와 편입 펀드(최대 5개 분산 가능)를 선택하면<br><strong>전체 1,078개(순자산 20억 이상) 중 상위 몇 %인지</strong> 바로 계산됩니다.</div>`;
+      resultHtml = `<div class="lb-empty" style="margin-top:12px;">가입하신 보험사와 편입 펀드(최대 5개 분산 가능)를 선택하면<br><strong>전체 1,078개(AUM 20억 이상) 중 상위 몇 %인지</strong> 바로 계산됩니다.</div>`;
     }
 
     el("modalBody").innerHTML = `
