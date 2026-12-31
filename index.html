@@ -1315,7 +1315,7 @@
     <p class="hero-sub" style="font-size:clamp(10.5px, 2.95vw, 13px);white-space:nowrap;letter-spacing:-0.02em;">20개 생명보험사 · 1,078개 펀드 (AUM 20억 이상 · 2026.12.24 공시)</p>
     <div class="hero-cta-row">
       <button class="cta-btn myfund-hero-btn" type="button" id="openMyFundBtn">내 연금펀드 확인하기 →</button>
-      <button class="cta-btn hero-outline" type="button" data-open-consult="상단 메인 버튼">펀드 안내 신청 →</button>
+      <button class="cta-btn hero-outline" type="button" data-open-consult="상단 메인 버튼">카톡 공시 알림 →</button>
     </div>
 
     <div class="search-box">
@@ -1415,10 +1415,10 @@
 
   <section class="cta-card">
     <div>
-      <h3>내 연금, 이 수익률에 맞춰 점검해 드립니다</h3>
-      <p>가입하신 연금의 현재 편입 펀드와 장기 수익률을 1:1로 비교해 드립니다.</p>
+      <h3>매달 1일, 급등·급락 TOP 5 공시 리포트 받기</h3>
+      <p>생명보험협회 공시실 기준(AUM 20억 이상) 한 달간 등락 상위 펀드를 카카오톡으로 전해드립니다.</p>
     </div>
-    <button class="cta-btn" type="button" data-open-consult="하단 상담 카드">펀드 안내 신청 →</button>
+    <button class="cta-btn" type="button" data-open-consult="하단 채널 카드">카카오톡 채널 추가 →</button>
   </section>
 
   <footer class="notice-box">
@@ -1800,7 +1800,7 @@
         <tr><td>기타비용 / 재간접비용</td><td>${it.ef != null ? it.ef.toFixed(4) + "%" : "-"} / ${it.ff != null ? it.ff.toFixed(4) + "%" : "-"}</td></tr>
       </table>
       <div class="modal-cta-row">
-        <button class="cta-btn" type="button" id="detailConsultBtn">이 펀드로 펀드 안내 신청 →</button>
+        <button class="cta-btn" type="button" id="detailConsultBtn">매달 공시 알림 받기 →</button>
       </div>
     `;
     el("modalBg").classList.add("open");
@@ -1841,7 +1841,7 @@
         </table>
       </div>
       <div class="modal-cta-row">
-        <button class="cta-btn" type="button" id="cmpConsultBtn">비교한 펀드로 펀드 안내 신청 →</button>
+        <button class="cta-btn" type="button" id="cmpConsultBtn">매달 공시 알림 받기 →</button>
       </div>
     `;
     el("modalBg").classList.add("open");
@@ -1887,7 +1887,33 @@
     return true;
   }
 
-  function openConsult(contextText) {
+  // 카카오톡 채널 승인 완료 후 URL 입력 (예: "https://pf.kakao.com/_xxxxx")
+  const KAKAO_CHANNEL_URL = "";
+
+  function openConsult() {
+    if (KAKAO_CHANNEL_URL) {
+      window.open(KAKAO_CHANNEL_URL, "_blank", "noopener,noreferrer");
+      return;
+    }
+    el("modalBody").innerHTML = `
+      <div class="modal-head">
+        <div><h2 class="modal-title">카카오톡 채널 준비 중</h2></div>
+        <button class="modal-close" type="button" id="modalCloseBtn" aria-label="닫기">×</button>
+      </div>
+      <div style="padding:18px 0 8px;text-align:center;line-height:1.65;">
+        <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink);">매달 1일 급등·급락 TOP 5 공시 알림</p>
+        <p style="margin:0;font-size:13.5px;color:var(--sub);">현재 카카오톡 비즈니스 채널 심사 중입니다.<br>승인이 완료되면 이곳에 채널 추가 링크가 바로 연결됩니다.</p>
+      </div>
+      <div class="modal-cta-row">
+        <button class="cta-btn" type="button" id="channelPendingCloseBtn">확인</button>
+      </div>
+    `;
+    el("modalCloseBtn").onclick = closeModal;
+    el("channelPendingCloseBtn").onclick = closeModal;
+    el("modalBg").classList.add("open");
+  }
+
+  function _unusedOpenConsult(contextText) {
     cfState.context = contextText || "전체 순위 페이지";
     cfState.direct = isDirectContactConsult(cfState.context);
     cfState.step = cfState.direct ? 2 : 1;
@@ -2369,7 +2395,7 @@
           </div>` : ""}
           <p class="mf-disclaimer">※ 대부분 고객분들이 가입하신 펀드 이름을 모르십니다. 보험사 앱 화면 캡처 한 장만 보내 주시면, 내 펀드가 전체 1,078개(AUM 20억 이상) 중 상위 몇 %인지 직접 찾아 비교해 드립니다.</p>
           <div class="mf-actions">
-            <button type="button" class="cta-btn" id="mfUnknownConsultBtn" style="border:none;border-radius:12px;min-height:46px;justify-content:center;">내 펀드 찾아달라고 안내 신청 →</button>
+            <button type="button" class="cta-btn" id="mfUnknownConsultBtn" style="border:none;border-radius:12px;min-height:46px;justify-content:center;">매달 공시 알림 받기 →</button>
             <button type="button" class="cta-btn secondary" id="mfBackSelectBtn" style="border-radius:12px;min-height:44px;justify-content:center;">← 펀드명 직접 선택하기</button>
           </div>
         </div>
@@ -2429,7 +2455,7 @@
           <div class="mf-actions">
             ${saveBtn}
             ${stats ? `<button type="button" class="kakao-btn" id="mfShareBtn" style="width:100%;min-height:44px;justify-content:center;border-radius:12px;">${kakaoIconSvg()}친구·가족도 놓치지 않게 알려 주기</button>` : ""}
-            <button type="button" class="cta-btn secondary" id="mfConsultBtn" style="border-radius:12px;min-height:44px;justify-content:center;">상위 10% 펀드와 비교 안내 신청 →</button>
+            <button type="button" class="cta-btn secondary" id="mfConsultBtn" style="border-radius:12px;min-height:44px;justify-content:center;">매달 공시 알림 받기 →</button>
           </div>
         </div>
       `;

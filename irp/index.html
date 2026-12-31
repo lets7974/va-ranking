@@ -433,7 +433,7 @@
     <p class="hero-sub">13개 증권사 · 2,597개 펀드 (AUM 20억 이상 · 2026년 12월 공시)</p>
     <div class="hero-cta-row">
       <button class="cta-btn primary" type="button" id="openMyFundBtn">내 퇴직연금 확인하기 →</button>
-      <button class="cta-btn outline" type="button" data-open-consult="상단 메인 버튼">펀드 안내 신청 →</button>
+      <button class="cta-btn outline" type="button" data-open-consult="상단 메인 버튼">카톡 공시 알림 →</button>
     </div>
 
     <div class="search-box">
@@ -486,10 +486,10 @@
 
   <section class="cta-card">
     <div>
-      <h3>내 퇴직연금(DC·IRP), 이 수익률에 맞춰 점검해 드립니다</h3>
-      <p>보유 중인 증권사 펀드·ETF와 1·5·10년 장기 성과를 1:1로 비교해 드립니다.</p>
+      <h3>매달 1일, 연금펀드 공시 변동 리포트 받기</h3>
+      <p>금융감독원 통합연금포털 기준 주요 증권사 펀드·ETF 공시 소식을 카카오톡으로 전해드립니다.</p>
     </div>
-    <button class="cta-btn" type="button" data-open-consult="하단 CTA 카드">펀드 안내 신청 →</button>
+    <button class="cta-btn" type="button" data-open-consult="하단 채널 카드">카카오톡 채널 추가 →</button>
   </section>
 
   <footer class="footer">
@@ -804,7 +804,7 @@
         </table>
       </div>
       <div class="modal-cta-row">
-        <button class="cta-btn primary" type="button" id="cmpConsultBtn">선택 펀드 비교 상담 →</button>
+        <button class="cta-btn primary" type="button" id="cmpConsultBtn">매달 공시 알림 받기 →</button>
       </div>
     `;
     el("mClose").onclick = closeModal;
@@ -847,7 +847,7 @@
       <div style="font-size:12.5px;font-weight:800;margin-top:14px;">취급 증권사 (${sellers.length}곳)</div>
       <div class="seller-chips">${sellers.map(s => `<span class="tag">${esc(s)}</span>`).join("")}</div>
       <div class="modal-cta-row">
-        <button class="cta-btn primary" type="button" id="dtConsultBtn">이 펀드로 펀드 안내 신청 →</button>
+        <button class="cta-btn primary" type="button" id="dtConsultBtn">매달 공시 알림 받기 →</button>
       </div>
     `;
     el("mClose").onclick = closeModal;
@@ -958,7 +958,7 @@
         <div class="bar-row"><span style="color:var(--quiet);">전체 평균</span><div class="bar-track"><div class="bar-fill down" style="width:${Math.min(100, Math.max(5, avg / Math.max(1, top10) * 80))}%"></div></div><span style="text-align:right;font-weight:700;">${fmtRet(avg)}</span></div>
         <div class="bar-row"><span style="color:var(--quiet);">상위 10%</span><div class="bar-track"><div class="bar-fill up" style="width:80%;opacity:0.65;"></div></div><span style="text-align:right;font-weight:700;">${fmtRet(top10)}</span></div>
         <div class="modal-cta-row">
-          <button class="cta-btn primary" type="button" id="mfConsultBtn">상위 10% 펀드 비교 상담 →</button>
+          <button class="cta-btn primary" type="button" id="mfConsultBtn">매달 공시 알림 받기 →</button>
         </div>
       `;
     }
@@ -1051,7 +1051,33 @@
     if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
     return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
   };
-  function openConsult(ctx) {
+  // 카카오톡 채널 승인 완료 후 URL 입력 (예: "https://pf.kakao.com/_xxxxx")
+  const KAKAO_CHANNEL_URL = "";
+
+  function openConsult() {
+    if (KAKAO_CHANNEL_URL) {
+      window.open(KAKAO_CHANNEL_URL, "_blank", "noopener,noreferrer");
+      return;
+    }
+    el("modalContent").innerHTML = `
+      <div class="modal-head">
+        <h2 class="modal-title">카카오톡 채널 준비 중</h2>
+        <button class="modal-close" type="button" id="mClose">✕</button>
+      </div>
+      <div style="padding:18px 0 8px;text-align:center;line-height:1.65;">
+        <p style="margin:0 0 10px;font-size:15px;font-weight:700;color:var(--ink);">매달 1일 연금펀드 공시 알림</p>
+        <p style="margin:0;font-size:13.5px;color:var(--sub);">현재 카카오톡 비즈니스 채널 심사 중입니다.<br>승인이 완료되면 이곳에 채널 추가 링크가 바로 연결됩니다.</p>
+      </div>
+      <div class="modal-cta-row">
+        <button class="cta-btn primary" type="button" id="channelPendingCloseBtn">확인</button>
+      </div>
+    `;
+    el("mClose").onclick = closeModal;
+    el("channelPendingCloseBtn").onclick = closeModal;
+    el("modalBg").classList.add("open");
+  }
+
+  function _unusedOpenConsult(ctx) {
     cf.ctx = ctx || "전체 순위 페이지";
     cf.err = ""; cf.sending = false;
     renderConsult();
