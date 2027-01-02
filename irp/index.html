@@ -428,10 +428,10 @@
     </div>
     <nav class="svc-tabs" aria-label="연금 상품 구분">
       <a class="svc-tab" href="/">보험사 펀드</a>
-      <a class="svc-tab active" href="/irp/">증권사 퇴직연금</a>
+      <a class="svc-tab active" href="/irp/">증권사 펀드</a>
     </nav>
-    <div class="breadcrumb">금융감독원 통합연금포털 &gt; 증권사 퇴직연금 펀드 수익률 순위</div>
-    <h1 class="hero-title">증권사 퇴직연금 펀드 수익률 순위</h1>
+    <div class="breadcrumb">금융감독원 통합연금포털 &gt; 증권사 펀드 수익률 순위</div>
+    <h1 class="hero-title">증권사 펀드 수익률 순위</h1>
     <p class="hero-sub">13개 증권사 · 2,597개 펀드 (AUM 20억 이상 · 2026년 12월 공시)</p>
     <div class="hero-cta-row" style="flex-direction:column;align-items:center;gap:10px;">
       <button class="cta-btn primary" type="button" id="openMyFundBtn" style="padding-left:28px;padding-right:28px;">내 펀드 순위 확인하기 →</button>
@@ -914,7 +914,7 @@
         <button class="modal-close" type="button" id="mClose">✕</button>
       </div>
       <p style="font-size:14px;color:var(--sub);line-height:1.6;margin:0 0 18px;">
-        카카오 3초 로그인 후, <strong>금융감독원 2026년 12월 공시</strong> 기준으로 내 증권사 퇴직연금(DC·IRP) 펀드·ETF 순위를 바로 확인하실 수 있습니다.
+        카카오 3초 로그인 후, <strong>금융감독원 2026년 12월 공시</strong> 기준으로 내 증권사 펀드·ETF(DC·IRP) 순위를 바로 확인하실 수 있습니다.
       </p>
       <button class="kakao-gate-btn" type="button" id="gateKakaoBtn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.87 5.31 4.68 6.72l-.95 3.53c-.08.31.26.56.53.39l4.2-2.78c.5.07 1.01.14 1.54.14 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
@@ -1127,7 +1127,7 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           _subject: "[퇴직연금 상담 신청] " + cf.name.trim(),
-          "신청 경로": "증권사 퇴직연금 펀드 수익률 순위",
+          "신청 경로": "증권사 펀드 수익률 순위",
           "선택 항목": cf.ctx,
           "성함": cf.name.trim(),
           "휴대폰 번호": cf.phone,
